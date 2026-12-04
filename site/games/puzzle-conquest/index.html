@@ -77,6 +77,8 @@ p{margin:0 0 12px}
 /* pixel tile placeholder */
 .tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
 .tile-lg{width:84px;height:84px;font-size:2.2rem}
+.game-icon{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:block;background:var(--card-sub)}
+.game-icon-lg{width:84px;height:84px}
 .t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
 .t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
 .t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
@@ -188,7 +190,7 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <section class="active" data-desc="パズル＆コンクエストのポイ活案件。全12ステップの条件と報酬、ハピタス21,837pt、現実的に取れる額17,096ptを掲載。" data-page="game-puzzle-conquest" data-title="パズル＆コンクエストの案件条件・報酬｜ポイ活ゲーム案内所">
 <p class="crumb"><a href="../../">トップ</a> ＞ <a href="../../games/">全ゲーム一覧</a> ＞ パズル＆コンクエスト</p>
 <div class="game-head">
-<div aria-hidden="true" class="tile tile-lg t-conquest">C</div>
+<img alt="パズル＆コンクエスト" class="game-icon game-icon-lg" data-asset="icon-puzzle-conquest.png" height="84" src="../../assets/icon-puzzle-conquest.png" width="84"/>
 <div>
 <h1>パズル＆コンクエスト</h1>
 <p class="meta">ジャンル：マッチ3＋領地建築SLG／対応OS：Android<br/>
@@ -213,33 +215,40 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <dt>一番高いサイト</dt><dd>ハピタス（21,837pt）</dd>
 <dt>無課金可否</dt><dd>レベルステップは無課金で届く構成です。購入ステップは任意です</dd>
 </dl>
-<p class="small muted" style="margin-top:12px">目安日数・1日あたりの作業量・実質時給は、達成した人の報告が集まり次第、目安日数と実質時給を追記します。</p>
+<p class="small muted" style="margin-top:12px">ペース配分の目安は下の『配分計画（見積もり）』に記載しています。1日あたりの作業量と実質時給は、達成した人の報告が集まり次第追記します。</p>
 </div>
 </div>
 <h2>ステップ表（全12ステップ）</h2>
 <p class="small muted-dark">2026年12月5日確認（ハピタス）。アンバー色の行は購入ステップで、飛ばしても他のステップは獲得できます。</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th>区分</th></tr></thead>
+<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th class="pt">累計</th><th>区分</th></tr></thead>
 <tbody>
-<tr><td class="num">1</td><td>ログイン</td><td class="pt num">32pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">2</td><td>城Lv.7到達</td><td class="pt num">53pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">3</td><td>城Lv.10到達</td><td class="pt num">65pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">4</td><td>城Lv.14到達</td><td class="pt num">316pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">5</td><td>城Lv.18到達</td><td class="pt num">830pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">6</td><td>城Lv.23到達</td><td class="pt num">2,075pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">7</td><td>城Lv.25到達</td><td class="pt num">2,745pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">8</td><td>城Lv.30到達</td><td class="pt num">3,294pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">9</td><td>城Lv.32到達</td><td class="pt num">7,686pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">10</td><td>永久建築隊列購入</td><td class="pt num">671pt</td><td><span class="badge badge-paid">購入</span></td></tr>
-<tr class="paid"><td class="num">11</td><td>成長基金購入</td><td class="pt num">1,304pt</td><td><span class="badge badge-paid">購入</span></td></tr>
-<tr class="paid"><td class="num">12</td><td>ルシファーギフト到達</td><td class="pt num">2,766pt</td><td><span class="badge badge-paid">購入系</span></td></tr>
+<tr><td class="num">1</td><td>ログイン</td><td class="pt num">32pt</td><td class="pt num">32pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">2</td><td>城Lv.7到達</td><td class="pt num">53pt</td><td class="pt num">85pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">3</td><td>城Lv.10到達</td><td class="pt num">65pt</td><td class="pt num">150pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">4</td><td>城Lv.14到達</td><td class="pt num">316pt</td><td class="pt num">466pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">5</td><td>城Lv.18到達</td><td class="pt num">830pt</td><td class="pt num">1,296pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">6</td><td>城Lv.23到達</td><td class="pt num">2,075pt</td><td class="pt num">3,371pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">7</td><td>城Lv.25到達</td><td class="pt num">2,745pt</td><td class="pt num">6,116pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">8</td><td>城Lv.30到達</td><td class="pt num">3,294pt</td><td class="pt num">9,410pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">9</td><td>城Lv.32到達</td><td class="pt num">7,686pt</td><td class="pt num">17,096pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">10</td><td>永久建築隊列購入</td><td class="pt num">671pt</td><td class="pt num">17,767pt</td><td><span class="badge badge-paid">購入</span></td></tr>
+<tr class="paid"><td class="num">11</td><td>成長基金購入</td><td class="pt num">1,304pt</td><td class="pt num">19,071pt</td><td><span class="badge badge-paid">購入</span></td></tr>
+<tr class="paid"><td class="num">12</td><td>ルシファーギフト到達</td><td class="pt num">2,766pt</td><td class="pt num">21,837pt</td><td><span class="badge badge-paid">購入系</span></td></tr>
 </tbody>
 </table>
 </div>
 <div class="note-box" style="margin-top:12px">
 <p style="margin:0"><strong>現実的ラインの合計：17,096pt</strong><br/>算出内容：城Lv.32到達までのレベルステップ9件の合計（32＋53＋65＋316＋830＋2,075＋2,745＋3,294＋7,686pt）。購入ステップ3件は含みません。</p>
 </div>
+<h2>配分計画（見積もり）</h2>
+<p class="small muted-dark">この節のペース配分は、ステップ構成と達成期限からの単純計算による見積もりです。実際の達成日数はプレイの進み方により変わります。</p>
+<ul class="tight">
+<li><strong>壁になるステップ：</strong>最大のステップは城Lv.32到達の7,686ptで、全体の35%、現実的ライン17,096ptの45%にあたります。購入系3件（永久建築隊列671pt・成長基金1,304pt・ルシファーギフト到達2,766pt）の合計4,741ptは全体の22%です。</li>
+<li><strong>節目の見方：</strong>Lv.14到達までは466pt（現実的ラインの3%）と序盤は小さく、Lv.25で6,116pt（36%）、Lv.30で9,410pt（55%）、Lv.32で満額という後半集中型です。現実的ラインの半分（8,548pt）を超えるのはLv.30到達時点です。</li>
+<li><strong>ペース配分：</strong>レベルステップ9段階・期限30日の単純計算では、1段階あたり平均約3.3日ペースが目安です。</li>
+</ul>
 <h2>ポイントサイト別比較</h2>
 <p class="small muted-dark">この表にはアフィリエイトリンクが含まれます。<span class="pr-tag">PR</span></p>
 <div class="table-wrap">
@@ -264,6 +273,8 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <li><strong>序盤に固めること：</strong>城のレベルがステップの軸です。マッチ3のパズルで得た資源を城の建築に回す循環を早めに作り、建築の待ち時間を持て余さない進め方が基本です。</li>
 <li><strong>期限配分の考え方：</strong>全体で30日以内です。最大の報酬は城Lv.32到達の7,686ptに集中しているため、序盤の小さなステップに時間をかけすぎず、後半のレベル上げに日数を残してください。</li>
 <li><strong>撤退ラインの引き方：</strong>無課金のゴールは城Lv.32到達＝17,096ptです。表示最大額との差は購入ステップ分だけなので、無課金でも最大額の約8割に届く構成だと捉えると判断しやすくなります。</li>
+<li><strong>購入系を除いても大半がレベルステップです：</strong>購入系3件の合計は4,741pt（全体の22%）で、残りはレベルステップ側にあります。購入ステップは飛ばしても、城Lv.32到達までのレベルステップ分は獲得できます。</li>
+<li><strong>現行掲載はハピタスのみです：</strong>モッピーでは現行掲載を確認できませんでした（2026年12月5日確認）。比較先がない分、ハピタスの条件をそのまま基準にしてください。</li>
 </ul>
 <h2>注意点</h2>
 <div class="warn-box">
