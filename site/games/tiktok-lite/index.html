@@ -77,6 +77,8 @@ p{margin:0 0 12px}
 /* pixel tile placeholder */
 .tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
 .tile-lg{width:84px;height:84px;font-size:2.2rem}
+.game-icon{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:block;background:var(--card-sub)}
+.game-icon-lg{width:84px;height:84px}
 .t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
 .t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
 .t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
@@ -188,7 +190,7 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <section class="active" data-desc="TikTok Liteのポイ活案件。全3ステップの条件と報酬、モッピー3,854P（増量中）とハピタス3,711ptの比較を掲載。" data-page="game-tiktok-lite" data-title="TikTok Liteの案件条件・報酬｜ポイ活ゲーム案内所">
 <p class="crumb"><a href="../../">トップ</a> ＞ <a href="../../games/">全ゲーム一覧</a> ＞ TikTok Lite</p>
 <div class="game-head">
-<div aria-hidden="true" class="tile tile-lg t-tiktok">T</div>
+<img alt="TikTok Lite" class="game-icon game-icon-lg" data-asset="icon-tiktok-lite.png" height="84" src="../../assets/icon-tiktok-lite.png" width="84"/>
 <div>
 <h1>TikTok Lite</h1>
 <p class="meta">ジャンル：ショート動画アプリ／対応OS：Android<br/>
@@ -213,24 +215,30 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <dt>一番高いサイト</dt><dd>モッピー（3,854P・還元UP中）</dd>
 <dt>無課金可否</dt><dd>全ステップ無課金です</dd>
 </dl>
-<p class="small muted" style="margin-top:12px">目安日数・1日あたりの作業量・実質時給は、達成した人の報告が集まり次第、目安日数と実質時給を追記します。モッピーのミッション内訳は未確認です。</p>
+<p class="small muted" style="margin-top:12px">ペース配分の目安は下の『配分計画（見積もり）』に記載しています。1日あたりの作業量と実質時給は、達成した人の報告が集まり次第追記します。モッピーのミッション内訳は未確認です。</p>
 </div>
 </div>
 <h2>ステップ表（全3ステップ・ハピタス）</h2>
 <p class="small muted-dark">2026年12月5日確認（ハピタス）。全ステップが無課金で、現実的ライン内です。</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th>区分</th></tr></thead>
+<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th class="pt">累計</th><th>区分</th></tr></thead>
 <tbody>
-<tr><td class="num">1</td><td>初回起動日のログイン</td><td class="pt num">1,113pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">2</td><td>初回起動日に10分視聴</td><td class="pt num">1,113pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">3</td><td>2日連続チェックイン</td><td class="pt num">1,485pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">1</td><td>初回起動日のログイン</td><td class="pt num">1,113pt</td><td class="pt num">1,113pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">2</td><td>初回起動日に10分視聴</td><td class="pt num">1,113pt</td><td class="pt num">2,226pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">3</td><td>2日連続チェックイン</td><td class="pt num">1,485pt</td><td class="pt num">3,711pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
 </tbody>
 </table>
 </div>
 <div class="note-box" style="margin-top:12px">
 <p style="margin:0"><strong>現実的ラインの合計：ハピタス 3,711pt（＝表示最大額）</strong><br/>全3ステップとも無課金のため、表示額と現実的に取れる額は一致します。モッピーは3,854Pで還元UP中ですが、ミッション内訳は未確認です。</p>
 </div>
+<h2>配分計画（見積もり）</h2>
+<p class="small muted-dark">この節のペース配分は、ステップ構成と達成期限からの単純計算による見積もりです。実際の達成日数はプレイの進み方により変わります。</p>
+<ul class="tight">
+<li><strong>課金系の壁はありません：</strong>全3ステップとも無課金で、累計は1,113pt／2,226pt／3,711ptと均等に積み上がります。表示額と現実的に取れる額は一致します（ハピタス）。</li>
+<li><strong>配分：</strong>ステップ1（初回起動日のログイン）とステップ2（同じく初回起動日に10分視聴）は初回起動日が条件です。ステップ3は2日連続チェックインのため、条件どおり進めれば最短で2日目に全ステップが完了します（期限はインストールから3日以内）。</li>
+</ul>
 <h2>ポイントサイト別比較</h2>
 <p class="small muted-dark">この表にはアフィリエイトリンクが含まれます。<span class="pr-tag">PR</span></p>
 <div class="table-wrap">
@@ -255,6 +263,8 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <li><strong>初日に固めること：</strong>ハピタスの条件では、初回起動日のログインと10分視聴が初日に集中しています。インストールしたその日のうちに両方を終える進め方が基本です。</li>
 <li><strong>期限配分の考え方：</strong>全体の期限はインストールから3日以内と短い案件です。2日連続チェックインが必要なため、初日を逃すと3日目に間に合わなくなる点にご注意ください。</li>
 <li><strong>撤退ラインの引き方：</strong>条件が軽く全額が無課金で届くため、撤退ラインを引く場面はほぼありません。期限だけを意識すればよい案件です。</li>
+<li><strong>サイト間の差は143円分です：</strong>モッピー3,854P（還元UP中）とハピタス3,711ptの差は143円分です。ただしモッピーのミッション内訳は未確認のため、ステップ内訳まで確認したい場合はハピタスが基準になります。</li>
+<li><strong>全ステップ無課金です：</strong>課金ステップがないため、表示額と現実的に取れる額が一致します。判断材料は金額よりも、3日以内という期限に2日連続チェックインを収められるかどうかです。</li>
 </ul>
 <h2>注意点</h2>
 <div class="warn-box">
