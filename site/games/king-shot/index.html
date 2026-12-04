@@ -77,6 +77,8 @@ p{margin:0 0 12px}
 /* pixel tile placeholder */
 .tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
 .tile-lg{width:84px;height:84px;font-size:2.2rem}
+.game-icon{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:block;background:var(--card-sub)}
+.game-icon-lg{width:84px;height:84px}
 .t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
 .t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
 .t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
@@ -188,7 +190,7 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <section class="active" data-desc="キングショットのポイ活案件。全12ステップの条件と報酬、ハピタス23,626ptとモッピー15,944Pの比較、現実的に取れる額12,334ptを掲載。" data-page="game-king-shot" data-title="キングショットの案件条件・報酬｜ポイ活ゲーム案内所">
 <p class="crumb"><a href="../../">トップ</a> ＞ <a href="../../games/">全ゲーム一覧</a> ＞ キングショット</p>
 <div class="game-head">
-<div aria-hidden="true" class="tile tile-lg t-king">K</div>
+<img alt="キングショット" class="game-icon game-icon-lg" data-asset="icon-king-shot.png" height="84" src="../../assets/icon-king-shot.png" width="84"/>
 <div>
 <h1>キングショット</h1>
 <p class="meta">ジャンル：中世戦略SLG×放置サバイバル／対応OS：Android<br/>
@@ -213,33 +215,40 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <dt>一番高いサイト</dt><dd>ハピタス（23,626pt）</dd>
 <dt>無課金可否</dt><dd>課金ステップ4件を除いた無課金ステップで12,334ptまで届く構成です</dd>
 </dl>
-<p class="small muted" style="margin-top:12px">目安日数・1日あたりの作業量・実質時給は、達成した人の報告が集まり次第、目安日数と実質時給を追記します。モッピーのステップ内訳は未確認です。</p>
+<p class="small muted" style="margin-top:12px">ペース配分の目安は下の『配分計画（見積もり）』に記載しています。1日あたりの作業量と実質時給は、達成した人の報告が集まり次第追記します。モッピーのステップ内訳は未確認です。</p>
 </div>
 </div>
 <h2>ステップ表（全12ステップ）</h2>
 <p class="small muted-dark">2026年12月5日確認（ハピタス）。アンバー色の行は課金ステップで、飛ばしても他のステップは獲得できます。</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th>区分</th></tr></thead>
+<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th class="pt">累計</th><th>区分</th></tr></thead>
 <tbody>
-<tr><td class="num">1</td><td>初回起動</td><td class="pt num">9pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">2</td><td>役場Lv.4到達（10日以内）</td><td class="pt num">46pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">3</td><td>役場Lv.8到達</td><td class="pt num">55pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">4</td><td>800円以上課金</td><td class="pt num">933pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">5</td><td>役場Lv.16到達</td><td class="pt num">373pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">6</td><td>1,600円以上課金</td><td class="pt num">1,493pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">7</td><td>役場Lv.20到達</td><td class="pt num">933pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">8</td><td>役場Lv.24到達</td><td class="pt num">1,119pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">9</td><td>3,200円以上課金（役場Lv.24到達後）</td><td class="pt num">3,733pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">10</td><td>役場Lv.28到達</td><td class="pt num">4,666pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">11</td><td>5,000円以上課金（役場Lv.28到達後）</td><td class="pt num">5,133pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">12</td><td>役場Lv.30到達（35日以内）</td><td class="pt num">5,133pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">1</td><td>初回起動</td><td class="pt num">9pt</td><td class="pt num">9pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">2</td><td>役場Lv.4到達（10日以内）</td><td class="pt num">46pt</td><td class="pt num">55pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">3</td><td>役場Lv.8到達</td><td class="pt num">55pt</td><td class="pt num">110pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">4</td><td>800円以上課金</td><td class="pt num">933pt</td><td class="pt num">1,043pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">5</td><td>役場Lv.16到達</td><td class="pt num">373pt</td><td class="pt num">1,416pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">6</td><td>1,600円以上課金</td><td class="pt num">1,493pt</td><td class="pt num">2,909pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">7</td><td>役場Lv.20到達</td><td class="pt num">933pt</td><td class="pt num">3,842pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">8</td><td>役場Lv.24到達</td><td class="pt num">1,119pt</td><td class="pt num">4,961pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">9</td><td>3,200円以上課金（役場Lv.24到達後）</td><td class="pt num">3,733pt</td><td class="pt num">8,694pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">10</td><td>役場Lv.28到達</td><td class="pt num">4,666pt</td><td class="pt num">13,360pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">11</td><td>5,000円以上課金（役場Lv.28到達後）</td><td class="pt num">5,133pt</td><td class="pt num">18,493pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">12</td><td>役場Lv.30到達（35日以内）</td><td class="pt num">5,133pt</td><td class="pt num">23,626pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
 </tbody>
 </table>
 </div>
 <div class="note-box" style="margin-top:12px">
 <p style="margin:0"><strong>現実的ラインの合計：12,334pt</strong><br/>算出内容：役場Lv.30到達までの無課金ステップ8件の合計（9＋46＋55＋373＋933＋1,119＋4,666＋5,133pt）。課金ステップ4件（合計11,292pt）は含みません。</p>
 </div>
+<h2>配分計画（見積もり）</h2>
+<p class="small muted-dark">この節のペース配分は、ステップ構成と達成期限からの単純計算による見積もりです。実際の達成日数はプレイの進み方により変わります。</p>
+<ul class="tight">
+<li><strong>壁になるステップ：</strong>課金ステップ4件の合計11,292ptは全体の48%です。うち2件は「役場Lv.24到達後」「役場Lv.28到達後」が条件になっています。</li>
+<li><strong>節目の見方：</strong>課金ステップを除いた現実的ライン12,334ptの積み上がりでは、役場Lv.24到達時点で2,535pt（21%）、Lv.28で7,201pt（58%）、Lv.30で満額です。最後の2ステップ（Lv.28・Lv.30）で現実的ラインの79%（9,799pt）を占めます。なお、ステップ表の「累計」列は課金ステップを含む全ステップの合計です。</li>
+<li><strong>ペース配分：</strong>役場Lv.4には10日以内の個別期限があります。レベルステップ7段階（初回起動を除く）・期限35日の単純計算では、1段階あたり平均5日ペースが目安です。</li>
+</ul>
 <h2>ポイントサイト別比較</h2>
 <p class="small muted-dark">この表にはアフィリエイトリンクが含まれます。<span class="pr-tag">PR</span></p>
 <div class="table-wrap">
@@ -264,6 +273,8 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <li><strong>序盤に固めること：</strong>役場のレベルが全ステップの軸です。役場のレベルアップに必要な施設を優先し、資源が滞らないよう生産施設を並行して育てるのが基本です。</li>
 <li><strong>期限配分の考え方：</strong>全体で35日以内、役場Lv.4は10日以内です。報酬はLv.28（4,666pt）とLv.30（5,133pt）に集中しているため、後半に時間を残す配分を意識してください。</li>
 <li><strong>撤退ラインの引き方：</strong>無課金で進める場合のゴールは役場Lv.30到達＝12,334ptです。課金ステップは金額が段階的に上がる構成なので、課金する場合は各ステップの金額と報酬の釣り合いを1件ずつ確認してから判断してください。</li>
+<li><strong>経由サイトで7,682円分の差があります：</strong>ハピタス23,626ptとモッピー15,944Pでは、表示最大額に7,682円分の差があります。始める前に経由サイトを確認してください。</li>
+<li><strong>モッピーの内訳は未確認です：</strong>モッピーは掲載中ですがステップ内訳は未確認です。ステップごとの条件を事前に確認したい場合は、内訳が確認できているハピタスが基準になります。</li>
 </ul>
 <h2>注意点</h2>
 <div class="warn-box">
