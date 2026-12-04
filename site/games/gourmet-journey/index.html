@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+
+<meta content="ポイ活ゲーム案件の条件・報酬をポイントサイトごとに比較するデータベース。表示最大額と現実的に取れる額を分けて表示します。" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=DotGothic16&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0E1B33; --band:#172C4E; --band2:#203A66;
+  --card:#FFFFFF; --card-sub:#EEF2F5;
+  --ink-dark:#E8EEF4; --ink-dark-sub:#A9B8C6;
+  --ink-card:#1C2733; --ink-card-sub:#54626F;
+  --accent:#FF8C2E; --accent-dark:#C8500A;
+  --cyan:#38BDF8; --amber:#F5B83D; --gray:#8A97A5;
+  --line-dark:#2E4A75; --line-card:#D7DEE5;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-dark);font-family:"Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--cyan)}
+img{max-width:100%}
+.num,.pt{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{background:var(--band);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:50}
+.site-head .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.site-head .logo-link{display:inline-flex;align-items:center;min-height:44px}
+.site-head img{height:64px;width:auto;display:block}
+.site-head .tagline{font-size:.8rem;color:var(--ink-dark-sub);margin:0}
+.main-nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.main-nav a{color:var(--ink-dark);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--band2);color:var(--accent)}
+/* sections / pages */
+main{padding:28px 0 56px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 10px;font-weight:900}
+h2{font-size:1.3rem;line-height:1.4;margin:36px 0 14px;padding-left:12px;border-left:5px solid var(--accent);font-weight:900}
+h2:first-child{margin-top:0}
+h3{font-size:1.08rem;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.small{font-size:.85rem}
+.muted-dark{color:var(--ink-dark-sub)}
+.lead{font-size:1.02rem;color:var(--ink-dark)}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.badge-live{color:#F07D1A;border-color:#F07D1A}
+.badge-up{color:var(--cyan);border-color:var(--cyan)}
+.badge-soon{color:var(--amber);border-color:var(--amber)}
+.badge-end{color:var(--gray);border-color:var(--gray)}
+.badge-paid{color:#8a5b00;border-color:var(--amber);background:#FFF3D6}
+ .badge-real{color:#9A4A06;border-color:var(--accent);background:#FFF1E4}
+/* cards */
+.card{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.card .muted{color:var(--ink-card-sub)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.game-card{display:flex;flex-direction:column;height:100%}
+.game-card h3{margin:10px 0 4px;font-size:1.12rem}
+.game-card .genre{font-size:.82rem;color:var(--ink-card-sub)}
+.game-card .amounts{margin:12px 0}
+.game-card .btn{margin-top:auto}
+.amount-real{font-size:1.5rem;font-weight:900;color:var(--accent-dark)}
+.amount-real .unit{font-size:.9rem}
+.amount-label{font-size:.8rem;font-weight:700;color:var(--ink-card-sub)}
+.amount-max{font-size:.95rem;color:var(--ink-card-sub)}
+/* pixel tile placeholder */
+.tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
+.tile-lg{width:84px;height:84px;font-size:2.2rem}
+.t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
+.t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
+.t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;font-weight:900;text-decoration:none;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.btn-lime{background:linear-gradient(180deg,#FF8A1E,#EE4B16);color:#FFFFFF}
+.btn-lime:hover{background:linear-gradient(180deg,#FF9A38,#F55A24)}
+.btn-ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-dark{background:var(--band2);color:var(--ink-dark);border:2px solid var(--line-dark)}
+.btn-sm{min-height:40px;padding:7px 14px;font-size:.88rem;border-radius:8px}
+.btn-block{width:100%}
+.logo-accent{height:30px;width:auto;vertical-align:middle;margin-left:10px}
+.guide-logo-accent{height:56px;width:auto;display:block;margin:0 0 14px}
+/* summary / banner */
+.summary-band{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:20px;display:flex;flex-wrap:wrap;gap:20px 36px}
+.summary-band .stat .v{font-size:1.7rem;font-weight:900;color:var(--accent)}
+.summary-band .stat .k{font-size:.82rem;color:var(--ink-dark-sub)}
+.rule-banner{background:#2A2413;border:2px solid var(--amber);border-radius:var(--radius);padding:16px 20px;color:#FCEFC9}
+.rule-banner strong{color:var(--amber)}
+.diff-pick{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:16px 20px}
+.diff-pick .diff{color:var(--cyan);font-weight:900;font-size:1.25rem}
+/* conclusion card */
+.conclusion{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;padding:0}
+.conclusion>div{padding:20px}
+.conclusion .real-box{background:#FFF1E4}
+.conclusion .max-box{background:var(--card-sub)}
+.conclusion .big{font-size:2rem;font-weight:900;line-height:1.2}
+.conclusion .real-box .big{color:var(--accent-dark)}
+.conclusion dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0;font-size:.95rem}
+.conclusion dt{font-weight:700;color:var(--ink-card-sub)}
+.conclusion dd{margin:0;font-weight:700}
+@media(max-width:640px){.conclusion{grid-template-columns:1fr}}
+/* tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+table{border-collapse:collapse;width:100%;background:var(--card);color:var(--ink-card);font-size:.94rem;min-width:560px}
+.table-wrap table{border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line-card);text-align:left;vertical-align:top}
+th{background:var(--card-sub);font-size:.85rem;white-space:nowrap}
+td.pt,th.pt{text-align:right;font-weight:700;white-space:nowrap}
+tr.best td{background:#FFF1E4;font-weight:700}
+tr.paid td{background:#FFF6DE}
+tr.dim td{color:var(--ink-card-sub)}
+.table-note{font-size:.85rem;color:var(--ink-dark-sub);margin-top:8px}
+.on-dark-table{min-width:0}
+/* CTA */
+.cta-box{background:var(--band);border:2px solid var(--accent);border-radius:var(--radius);padding:22px;text-align:center}
+.cta-box .pr-line{font-size:.82rem;color:var(--ink-dark-sub)}
+.pr-tag{display:inline-block;background:var(--amber);color:#241a00;font-weight:900;font-size:.75rem;padding:2px 8px;border-radius:4px;vertical-align:middle}
+.pr-note{font-size:.85rem;color:var(--ink-dark-sub)}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab-btn{background:var(--band);color:var(--ink-dark);border:2px solid var(--line-dark);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px}
+.tab-btn[aria-selected="true"]{background:linear-gradient(180deg,#FF8A1E,#EE4B16);color:#FFFFFF;border-color:#EE4B16}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+/* misc blocks */
+.note-box{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:18px 20px}
+.warn-box{background:#2A2413;border:1px solid var(--amber);border-radius:var(--radius);padding:18px 20px;color:#FCEFC9}
+ul.tight li,ol.tight li{margin-bottom:6px}
+.faq-item{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.faq-item h3{margin-top:0}
+.log-list{list-style:none;padding:0;margin:0}
+.log-list li{padding:10px 0;border-bottom:1px solid var(--line-dark)}
+.log-list .date{color:var(--accent);font-weight:700;margin-right:12px}
+.game-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.game-head .meta{font-size:.92rem;color:var(--ink-dark-sub)}
+.chapter{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.chapter h2{border-left-color:var(--accent-dark);margin-top:0}
+footer{background:var(--band);border-top:3px solid var(--accent);padding:32px 0 40px;margin-top:0}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+footer nav a{color:var(--ink-dark);text-decoration:none;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center;font-size:.92rem}
+footer nav a:hover{color:var(--accent)}
+footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
+.crumb{font-size:.85rem;color:var(--ink-dark-sub);margin-bottom:14px}
+.crumb a{color:var(--ink-dark-sub)}
+@media(max-width:640px){
+  h1{font-size:1.42rem}
+  .site-head img{height:52px}
+  .main-nav{margin-left:0}
+  .conclusion .big{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<title>グルメ・ジャーニーの案件条件・報酬｜ポイ活ゲーム案内所</title>
+<meta content="グルメ・ジャーニーのポイ活案件。全8ステップの条件と報酬、ハピタス9,626pt、現実的に取れる額3,056ptを掲載。" name="description"/>
+<link href="https://mobilegame.nomaki.jp/games/gourmet-journey/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="グルメ・ジャーニーの案件条件・報酬｜ポイ活ゲーム案内所" property="og:title"/>
+<meta content="グルメ・ジャーニーのポイ活案件。全8ステップの条件と報酬、ハピタス9,626pt、現実的に取れる額3,056ptを掲載。" property="og:description"/>
+<meta content="https://mobilegame.nomaki.jp/games/gourmet-journey/" property="og:url"/>
+<meta content="ポイ活ゲーム案内所" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a aria-label="ポイ活ゲーム案内所 トップへ" class="logo-link" href="../../">
+<img alt="ポイ活ゲーム案内所" data-asset="logo-main.png" src="../../assets/logo-main.png"/>
+</a>
+<p class="tagline">ゲーム案件の条件・報酬をまとめたデータベース</p>
+<nav aria-label="メインナビゲーション" class="main-nav">
+<a href="../../games/">ゲーム一覧</a>
+<a href="../../ranking/">ランキング</a>
+<a href="../../pointsites/">ポイントサイト比較</a>
+<a href="../../guide/">初心者ガイド</a>
+<a href="../../archive/">終了案件</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="is-active" data-desc="グルメ・ジャーニーのポイ活案件。全8ステップの条件と報酬、ハピタス9,626pt、現実的に取れる額3,056ptを掲載。" data-page="game-gourmet-journey" data-title="グルメ・ジャーニーの案件条件・報酬｜ポイ活ゲーム案内所">
+<p class="crumb"><a href="../../">トップ</a> ＞ <a href="../../games/">全ゲーム一覧</a> ＞ グルメ・ジャーニー</p>
+<div class="game-head">
+<div aria-hidden="true" class="tile tile-lg t-gourmet">G</div>
+<div>
+<h1>グルメ・ジャーニー</h1>
+<p class="meta">ジャンル：マージパズル／対応OS：Android<br/>
+<span class="badge badge-live">掲載中</span>　最終確認日：2026年12月5日確認</p>
+</div>
+</div>
+<h2>結論</h2>
+<div class="card conclusion">
+<div class="real-box">
+<div class="amount-label">現実的に取れる額（無課金で届く範囲）</div>
+<div class="big num">3,056pt</div>
+<p class="small" style="margin:4px 0 0">Lv.40到達までのレベルステップ合計（課金ステップを除く）</p>
+</div>
+<div class="max-box">
+<div class="amount-label">表示最大額（全8ステップ合計）</div>
+<div class="big num">9,626pt</div>
+<p class="small" style="margin:4px 0 0">課金ステップ3件の合計は6,570ptです</p>
+</div>
+<div style="grid-column:1/-1;padding-top:0">
+<dl>
+<dt>達成期限</dt><dd>インストール後20日以内</dd>
+<dt>一番高いサイト</dt><dd>ハピタス（9,626pt）</dd>
+<dt>無課金可否</dt><dd>レベルステップは無課金で届く構成です。課金ステップは任意です</dd>
+</dl>
+<p class="small muted" style="margin-top:12px">目安日数・1日あたりの作業量・実質時給は、達成した人の報告が集まり次第、目安日数と実質時給を追記します。</p>
+</div>
+</div>
+<h2>ステップ表（全8ステップ）</h2>
+<p class="small muted-dark">2026年12月5日確認（ハピタス）。アンバー色の行は課金ステップで、飛ばしても他のステップは獲得できます。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th>区分</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Lv.5到達</td><td class="pt num">46pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">2</td><td>Lv.12到達</td><td class="pt num">55pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">3</td><td>Lv.22到達</td><td class="pt num">140pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">4</td><td>800円以上課金</td><td class="pt num">938pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">5</td><td>Lv.35到達</td><td class="pt num">938pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">6</td><td>1,600円以上課金</td><td class="pt num">1,877pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">7</td><td>Lv.40到達</td><td class="pt num">1,877pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">8</td><td>3,200円以上課金（Lv.40到達後）</td><td class="pt num">3,755pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note-box" style="margin-top:12px">
+<p style="margin:0"><strong>現実的ラインの合計：3,056pt</strong><br/>算出内容：Lv.40到達までのレベルステップ5件の合計（46＋55＋140＋938＋1,877pt）。課金ステップ3件は含みません。</p>
+</div>
+<h2>ポイントサイト別比較</h2>
+<p class="small muted-dark">この表にはアフィリエイトリンクが含まれます。<span class="pr-tag">PR</span></p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ポイントサイト</th><th class="pt">Android（全ステップ合計）</th><th class="pt">現実的に取れる額</th><th>状態</th></tr></thead>
+<tbody>
+<tr class="best"><td>ハピタス（最高額）</td><td class="pt num">9,626pt</td><td class="pt num">3,056pt</td><td><span class="badge badge-live">掲載中</span></td></tr>
+<tr class="dim"><td>モッピー</td><td class="pt">―</td><td class="pt">―</td><td>現行掲載を確認できず</td></tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">確認日：2026年12月5日。</p>
+<h2>登録はこちらから</h2>
+<div class="cta-box">
+<p><span class="pr-tag">PR</span> このゲームで一番高いのはハピタスです</p>
+<p style="margin-bottom:16px"><a class="btn btn-lime" href="https://hapitas.jp/appinvite?i=21125601&amp;route=pcText" rel="sponsored noopener" target="_blank">ハピタスに登録して案件を探す</a></p>
+<p class="pr-line">紹介特典あり（紹介URL経由の登録が対象です）。登録後、ハピタス内で「グルメ・ジャーニー」を検索し、案件ページ経由でインストールしてください。</p>
+<p class="pr-line">ポイントサイト自体の解説は姉妹サイトで：<a href="https://renkin.nomaki.jp/hapitas/" rel="noopener" target="_blank">ハピタスの解説（ポイ活の錬金術師）</a></p>
+</div>
+<h2>攻略の要点<img alt="" class="logo-accent" data-asset="logo-c.png" src="../../assets/logo-c.png"/></h2>
+<ul class="tight">
+<li><strong>序盤に固めること：</strong>マージパズルはエネルギーの使い方が進行速度を左右します。序盤は注文をこなしてレベルを上げる循環を優先し、盤面を埋め尽くさない管理が基本です。</li>
+<li><strong>期限配分の考え方：</strong>期限は20日以内と、SLG系より短めです。報酬はLv.35（938pt）とLv.40（1,877pt）に集中しているため、前半でLv.22までを早めに通過する配分が目安になります。</li>
+<li><strong>撤退ラインの引き方：</strong>無課金のゴールはLv.40到達＝3,056ptです。表示最大額9,626ptの約7割は課金ステップなので、最大額ではなく3,056ptを基準に判断してください。</li>
+</ul>
+<h2>注意点</h2>
+<div class="warn-box">
+<ul class="tight" style="margin:0">
+<li>期限が20日以内と比較的短い案件です。始めるタイミングにご注意ください。</li>
+<li>最後の課金ステップは「Lv.40到達後」が条件です。順番を間違えると対象にならない可能性があります。</li>
+<li>モッピーでは現行掲載を確認できませんでした（2026年12月5日確認）。</li>
+<li>ポイントサイトを経由する前にインストールしていた場合、対象外になることがあります。</li>
+</ul>
+</div>
+<h2>関連リンク</h2>
+<ul class="tight">
+<li>軽めの案件：<a href="../../games/tiktok-lite/">TikTok Lite</a>／<a href="../../games/mikke-live/">Mikke Live</a></li>
+<li>パズル系の現行案件：<a href="../../games/puzzle-survival/">パズル＆サバイバル</a>／<a href="../../games/puzzle-conquest/">パズル＆コンクエスト</a></li>
+<li><a href="../../games/">全ゲーム一覧へ</a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<nav aria-label="フッターナビゲーション">
+<a href="../../">トップ</a>
+<a href="../../games/">全ゲーム一覧</a>
+<a href="../../ranking/">ランキング</a>
+<a href="../../pointsites/">ポイントサイト比較</a>
+<a href="../../guide/">初心者ガイド</a>
+<a href="../../archive/">終了案件アーカイブ</a>
+<a href="../../about/">このサイトについて</a>
+<a href="../../privacy/">プライバシーポリシー</a>
+</nav>
+<p class="foot-note">姉妹サイト：<a href="https://renkin.nomaki.jp/" rel="noopener" target="_blank">ポイ活の錬金術師</a>（ポイントサイトの解説とポイ活全般）</p>
+<p class="foot-note">掲載している金額・条件は2026年12月5日確認時点のものです。最新の内容は各ポイントサイトの案件ページでご確認ください。当サイトにはアフィリエイトリンクが含まれます（PR）。</p>
+<p class="foot-note">© ポイ活ゲーム案内所</p>
+</div>
+</footer>
+
+</body>
+</html>
