@@ -77,6 +77,8 @@ p{margin:0 0 12px}
 /* pixel tile placeholder */
 .tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
 .tile-lg{width:84px;height:84px;font-size:2.2rem}
+.game-icon{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:block;background:var(--card-sub)}
+.game-icon-lg{width:84px;height:84px}
 .t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
 .t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
 .t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
@@ -188,7 +190,7 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <section class="active" data-desc="ブレードウォーのポイ活案件。全12ステップの条件と報酬、ハピタス10,366ptとモッピー5,225Pの比較、現実的に取れる額6,597ptを掲載。" data-page="game-blade-war" data-title="ブレードウォーの案件条件・報酬｜ポイ活ゲーム案内所">
 <p class="crumb"><a href="../../">トップ</a> ＞ <a href="../../games/">全ゲーム一覧</a> ＞ ブレードウォー</p>
 <div class="game-head">
-<div aria-hidden="true" class="tile tile-lg t-blade">B</div>
+<img alt="ブレードウォー" class="game-icon game-icon-lg" data-asset="icon-blade-war.png" height="84" src="../../assets/icon-blade-war.png" width="84"/>
 <div>
 <h1>ブレードウォー</h1>
 <p class="meta">ジャンル：三国系SLG／放置育成／対応OS：Android<br/>
@@ -213,33 +215,41 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <dt>一番高いサイト</dt><dd>ハピタス（10,366pt）</dd>
 <dt>無課金可否</dt><dd>課金ステップを除いた無課金ステップで6,597ptまで届く構成です</dd>
 </dl>
-<p class="small muted" style="margin-top:12px">目安日数・1日あたりの作業量・実質時給は、達成した人の報告が集まり次第、目安日数と実質時給を追記します。</p>
+<p class="small muted" style="margin-top:12px">ペース配分の目安は下の『配分計画（見積もり）』に記載しています。1日あたりの作業量と実質時給は、達成した人の報告が集まり次第追記します。</p>
 </div>
 </div>
 <h2>ステップ表（全12ステップ）</h2>
 <p class="small muted-dark">2026年12月5日確認（ハピタス）。アンバー色の行は課金・購入ステップで、飛ばしても他のステップは獲得できます。</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th>区分</th></tr></thead>
+<thead><tr><th>ステップ</th><th>条件</th><th class="pt">報酬</th><th class="pt">累計</th><th>区分</th></tr></thead>
 <tbody>
-<tr><td class="num">1</td><td>火炉Lv.5到達</td><td class="pt num">25pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">2</td><td>初回課金</td><td class="pt num">99pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">3</td><td>討伐5章到達</td><td class="pt num">66pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">4</td><td>討伐10章到達</td><td class="pt num">166pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">5</td><td>月パス購入</td><td class="pt num">500pt</td><td><span class="badge badge-paid">購入</span></td></tr>
-<tr><td class="num">6</td><td>火炉Lv.17到達</td><td class="pt num">417pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">7</td><td>累計課金3,000円</td><td class="pt num">667pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">8</td><td>火炉Lv.21到達</td><td class="pt num">751pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">9</td><td>火炉Lv.22到達</td><td class="pt num">1,001pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr class="paid"><td class="num">10</td><td>累計課金8,000円</td><td class="pt num">2,503pt</td><td><span class="badge badge-paid">課金</span></td></tr>
-<tr><td class="num">11</td><td>火炉Lv.23到達</td><td class="pt num">1,668pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
-<tr><td class="num">12</td><td>火炉Lv.25到達</td><td class="pt num">2,503pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">1</td><td>火炉Lv.5到達</td><td class="pt num">25pt</td><td class="pt num">25pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">2</td><td>初回課金</td><td class="pt num">99pt</td><td class="pt num">124pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">3</td><td>討伐5章到達</td><td class="pt num">66pt</td><td class="pt num">190pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">4</td><td>討伐10章到達</td><td class="pt num">166pt</td><td class="pt num">356pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">5</td><td>月パス購入</td><td class="pt num">500pt</td><td class="pt num">856pt</td><td><span class="badge badge-paid">購入</span></td></tr>
+<tr><td class="num">6</td><td>火炉Lv.17到達</td><td class="pt num">417pt</td><td class="pt num">1,273pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">7</td><td>累計課金3,000円</td><td class="pt num">667pt</td><td class="pt num">1,940pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">8</td><td>火炉Lv.21到達</td><td class="pt num">751pt</td><td class="pt num">2,691pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">9</td><td>火炉Lv.22到達</td><td class="pt num">1,001pt</td><td class="pt num">3,692pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr class="paid"><td class="num">10</td><td>累計課金8,000円</td><td class="pt num">2,503pt</td><td class="pt num">6,195pt</td><td><span class="badge badge-paid">課金</span></td></tr>
+<tr><td class="num">11</td><td>火炉Lv.23到達</td><td class="pt num">1,668pt</td><td class="pt num">7,863pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
+<tr><td class="num">12</td><td>火炉Lv.25到達</td><td class="pt num">2,503pt</td><td class="pt num">10,366pt</td><td><span class="badge badge-real">現実的ライン内</span></td></tr>
 </tbody>
 </table>
 </div>
 <div class="note-box" style="margin-top:12px">
 <p style="margin:0"><strong>現実的ラインの合計：6,597pt</strong><br/>算出内容：火炉Lv.25到達までの無課金ステップ8件の合計（25＋66＋166＋417＋751＋1,001＋1,668＋2,503pt）。課金・購入ステップ4件は含みません。</p>
 </div>
+<h2>配分計画（見積もり）</h2>
+<p class="small muted-dark">この節のペース配分は、ステップ構成と達成期限からの単純計算による見積もりです。実際の達成日数はプレイの進み方により変わります。</p>
+<ul class="tight">
+<li><strong>壁になるステップ：</strong>課金系4件の合計3,769ptは全体の36%です。最大の課金ステップは累計課金8,000円の2,503ptで、無課金側の最大（火炉Lv.25到達の2,503pt）と同額のため、他のタイトルと比べると比較的なだらかな配分です。</li>
+<li><strong>節目の見方：</strong>課金ステップを除いた現実的ライン6,597ptの積み上がりでは、火炉Lv.21で1,425pt（22%）、Lv.22で2,426pt（37%）、Lv.23で4,094pt（62%）、Lv.25で満額です。なお、ステップ表の「累計」列は課金ステップを含む全ステップの合計です。</li>
+<li><strong>他サイトとの条件差：</strong>モッピーは火炉Lv.25達成の単一条件で5,225P（期限は広告クリックから20日以内）です。ハピタスは無課金ステップの合計6,597pt（期限30日）で、条件の刻み方と期限が異なります。</li>
+<li><strong>ペース配分：</strong>無課金ステップ8件・期限30日の単純計算では、1ステップあたり平均約3.8日ペースが目安です。</li>
+</ul>
 <h2>ポイントサイト別比較</h2>
 <p class="small muted-dark">この表にはアフィリエイトリンクが含まれます。<span class="pr-tag">PR</span></p>
 <div class="table-wrap">
@@ -264,6 +274,8 @@ footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
 <li><strong>序盤に固めること：</strong>火炉のレベルと討伐の進行がステップの軸です。放置育成の要素があるため、オフライン収益を受け取るタイミングを決めて、火炉のレベルアップに必要な資源を優先的に回す進め方が基本です。</li>
 <li><strong>期限配分の考え方：</strong>ハピタスは30日以内です。報酬は火炉Lv.23（1,668pt）とLv.25（2,503pt）に厚いため、終盤のレベル上げに日数を残す配分を意識してください。</li>
 <li><strong>撤退ラインの引き方：</strong>無課金のゴールは火炉Lv.25到達＝6,597ptです。累計課金8,000円のステップは報酬2,503ptと釣り合わないため、課金ステップは無理に追わない判断が現実的です。</li>
+<li><strong>サイトで条件の形式が違います：</strong>モッピーは火炉Lv.25達成の単一条件（5,225P・期限は広告クリックから20日以内）、ハピタスは全12ステップ型（期限30日以内）です。途中ステップでも積み上げたい場合はハピタス、最終到達だけを条件にしたい場合はモッピーという違いがあります。</li>
+<li><strong>課金ステップは独立しています：</strong>課金・購入ステップ4件は、飛ばしても無課金ステップ8件の獲得に影響しません。無課金分だけでも段階的に積み上がる構成です。</li>
 </ul>
 <h2>注意点</h2>
 <div class="warn-box">
