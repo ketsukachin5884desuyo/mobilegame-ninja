@@ -196,9 +196,22 @@ body.mnav-open .mnav-panel{transform:none;visibility:visible}
 .mnav-top.show{opacity:1;pointer-events:auto}
 .mnav-top svg{width:20px;height:20px}
 .mnav-top span{font-size:10px;font-weight:700;line-height:1}
-header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid{gap:16px}
+header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid{gap:20px}.card{padding:22px 20px}
 }
-</style></head>
+</style><style>
+.acc-wrap{display:none}
+@media(max-width:640px){
+#top-game-cards:not(.expanded) .game-card:nth-child(n+7){display:none}
+.acc-wrap{display:block;text-align:center;margin-top:18px}
+.acc-btn{min-height:52px;padding:12px 28px;font-size:1rem;font-weight:800;cursor:pointer}
+.faq-item p{display:none}
+.faq-item.open p{display:block}
+.faq-item h3{cursor:pointer;padding-right:30px;position:relative}
+.faq-item h3::after{content:"＋";position:absolute;right:2px;top:0}
+.faq-item.open h3::after{content:"－"}
+}
+</style>
+</head>
 <body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="ranking/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>ランキング</span></a></nav>
 <header class="site-head">
 <div class="wrap">
@@ -217,8 +230,8 @@ header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid
 </header>
 <main>
 <section class="active" data-desc="ポイ活ゲーム案件の条件・報酬をポイントサイトごとに比較するデータベース。表示最大額と現実的に取れる額を分けて表示します。" data-page="top" data-title="ポイ活ゲーム案内所｜ゲーム案件の攻略・条件・報酬データベース">
-<h1>ポイ活ゲーム案内所</h1>
-<p class="lead">ゲーム案件の成果条件と報酬を、ポイントサイトごとに台帳で管理しています。金額は「表示最大額（全ステップ合計）」と「現実的に取れる額（無課金で届く範囲の合計）」を分けて表示します。すべての金額に確認日を併記しています。</p>
+<h1>ポイ活ゲーム案内所｜無課金で安全に稼げるアプリゲームの比較</h1>
+<p class="lead">無課金の範囲でポイントをためられるアプリゲーム案件を、条件を確かめながら安全に選ぶための案内所です。ゲーム案件の成果条件と報酬を、ポイントサイトごとに台帳で管理しています。金額は「表示最大額（全ステップ合計）」と「現実的に取れる額（無課金で届く範囲の合計）」を分けて表示するので、課金せずに届く範囲がひと目で分かります。すべての金額に確認日を併記しています。</p>
 <div aria-label="台帳サマリー" class="summary-band">
 <div class="stat"><div class="v num">19</div><div class="k">掲載タイトル</div></div>
 <div class="stat"><div class="v num">22件</div><div class="k">掲載中の案件（ハピタス19件＋モッピー3件）</div></div>
@@ -357,6 +370,7 @@ header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid
 <article class="card game-card"><div style="display:flex;gap:14px;align-items:center"><img alt="ラグナロク：アドベンチャーズ" class="game-icon" data-asset="icon-ragnarok-adventures.png" height="64" src="assets/icon-ragnarok-adventures.png" width="64"/><div><span class="badge badge-live">掲載中</span> <span class="badge badge-soon">終了間近</span><h3><a href="games/ragnarok-adventures/" style="color:inherit;text-decoration:none">ラグナロク：アドベンチャーズ</a></h3><p class="genre">カジュアルRPG（事前登録型）／iOS</p></div></div><div class="amounts"><div class="amount-label">報酬（ハピタス）</div><div class="amount-real num">36<span class="unit">pt</span></div><p class="amount-max">App Storeでの事前登録が条件</p><p class="amount-max">確認日：2026年12月5日</p></div><p class="amount-max">最終ステップ：App Storeでの事前登録完了</p>
 <a class="btn btn-lime" href="games/ragnarok-adventures/">条件とステップを見る</a></article>
 </div>
+<div class="acc-wrap"><button class="btn btn-ghost acc-btn" type="button" id="acc-games-btn" aria-expanded="false" aria-controls="top-game-cards">＋ 残り13タイトルを表示する</button></div>
 <p style="margin-top:12px"><a class="btn btn-ghost btn-sm" href="games/">全ゲーム一覧ページへ</a></p>
 <h2>ポイントサイト</h2>
 <p class="small muted-dark">このページにはアフィリエイトリンク（紹介URL）が含まれます。<span class="pr-tag">PR</span></p>
@@ -434,5 +448,24 @@ var topBtn=document.querySelector('.mnav-top');
 if(topBtn){window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>420);},{passive:true});
 topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
 })();
-</script></body>
+</script><script>
+(function(){
+var btn=document.getElementById('acc-games-btn');
+var grid=document.getElementById('top-game-cards');
+if(btn&&grid){btn.addEventListener('click',function(){
+var open=grid.classList.toggle('expanded');
+btn.setAttribute('aria-expanded',open?'true':'false');
+btn.textContent=open?'－ 一覧を閉じる':'＋ 残り13タイトルを表示する';
+});}
+document.querySelectorAll('.faq-item h3').forEach(function(h){
+h.setAttribute('role','button');h.setAttribute('tabindex','0');
+h.setAttribute('aria-expanded','false');
+function toggle(){var item=h.parentElement;var open=item.classList.toggle('open');
+h.setAttribute('aria-expanded',open?'true':'false');}
+h.addEventListener('click',toggle);
+h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+});
+})();
+</script>
+</body>
 </html>
