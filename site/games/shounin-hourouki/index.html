@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) ポイ活ゲーム案内所 測定ID G-S17K6XRGP6 (2026-12-21設置) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S17K6XRGP6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S17K6XRGP6');
+</script>
+<script>
+// 楽天ウィジェットの枠クリック計測（ウィジェットコード自体は改変しない）
+// イベント: rakuten_widget_click / パラメータ: page, widget_type (ranking|ctsmatch)
+(function(){
+  function widgetType(el){
+    var m = el.innerHTML.match(/rakuten_items\s*=\s*"(ranking|ctsmatch)"/);
+    return m ? m[1] : 'unknown';
+  }
+  function send(el){
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'rakuten_widget_click', {
+      page: location.pathname,
+      widget_type: widgetType(el),
+      transport_type: 'beacon'
+    });
+  }
+  function init(){
+    document.querySelectorAll('.rakuten-widget').forEach(function(el){
+      var hovering = false;
+      el.addEventListener('click', function(){ send(el); });
+      // ウィジェット内iframeへのクリックは親に伝わらないため、
+      // ホバー中にウィンドウがフォーカスを失ったらクリックとみなす
+      el.addEventListener('mouseenter', function(){ hovering = true; });
+      el.addEventListener('mouseleave', function(){ hovering = false; });
+      el.addEventListener('touchstart', function(){ hovering = true; }, {passive:true});
+      window.addEventListener('blur', function(){
+        if (hovering) { send(el); hovering = false; }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+
+<meta content="ポイ活ゲーム案件の条件・報酬をポイントサイトごとに比較するデータベース。表示最大額と現実的に取れる額を分けて表示します。" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=DotGothic16&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0E1B33; --band:#172C4E; --band2:#203A66;
+  --card:#FFFFFF; --card-sub:#EEF2F5;
+  --ink-dark:#E8EEF4; --ink-dark-sub:#A9B8C6;
+  --ink-card:#1C2733; --ink-card-sub:#54626F;
+  --accent:#FF8C2E; --accent-dark:#C8500A;
+  --cyan:#38BDF8; --amber:#F5B83D; --gray:#8A97A5;
+  --line-dark:#2E4A75; --line-card:#D7DEE5;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-dark);font-family:"Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--cyan)}
+img{max-width:100%}
+.num,.pt{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{background:var(--band);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:50}
+.site-head .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.site-head .logo-link{display:inline-flex;align-items:center;min-height:44px}
+.site-head img{height:64px;width:auto;display:block}
+.site-head .tagline{font-size:.8rem;color:var(--ink-dark-sub);margin:0}
+.main-nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.main-nav a{color:var(--ink-dark);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--band2);color:var(--accent)}
+/* sections / pages */
+main{padding:28px 0 56px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 10px;font-weight:900}
+h2{font-size:1.3rem;line-height:1.4;margin:36px 0 14px;padding-left:12px;border-left:5px solid var(--accent);font-weight:900}
+h2:first-child{margin-top:0}
+h3{font-size:1.08rem;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.small{font-size:.85rem}
+.muted-dark{color:var(--ink-dark-sub)}
+.lead{font-size:1.02rem;color:var(--ink-dark)}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.badge-live{color:#F07D1A;border-color:#F07D1A}
+.badge-up{color:var(--cyan);border-color:var(--cyan)}
+.badge-soon{color:var(--amber);border-color:var(--amber)}
+.badge-end{color:var(--gray);border-color:var(--gray)}
+.badge-paid{color:#8a5b00;border-color:var(--amber);background:#FFF3D6}
+ .badge-real{color:#9A4A06;border-color:var(--accent);background:#FFF1E4}
+/* cards */
+.card{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.card .muted{color:var(--ink-card-sub)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.game-card{display:flex;flex-direction:column;height:100%}
+.game-card h3{margin:10px 0 4px;font-size:1.12rem}
+.game-card .genre{font-size:.82rem;color:var(--ink-card-sub)}
+.game-card .amounts{margin:12px 0}
+.game-card .btn{margin-top:auto}
+.amount-real{font-size:1.5rem;font-weight:900;color:var(--accent-dark)}
+.amount-real .unit{font-size:.9rem}
+.amount-label{font-size:.8rem;font-weight:700;color:var(--ink-card-sub)}
+.amount-max{font-size:.95rem;color:var(--ink-card-sub)}
+/* pixel tile placeholder */
+.tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
+.tile-lg{width:84px;height:84px;font-size:2.2rem}
+.game-icon{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:block;background:var(--card-sub)}
+.game-icon-lg{width:84px;height:84px}
+.t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
+.t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
+.t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;font-weight:900;text-decoration:none;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.btn-lime{background:linear-gradient(180deg,#FF8A1E,#EE4B16);color:#FFFFFF}
+.btn-lime:hover{background:linear-gradient(180deg,#FF9A38,#F55A24)}
+.btn-ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-dark{background:var(--band2);color:var(--ink-dark);border:2px solid var(--line-dark)}
+.btn-sm{min-height:40px;padding:7px 14px;font-size:.88rem;border-radius:8px}
+.btn-block{width:100%}
+.logo-accent{height:30px;width:auto;vertical-align:middle;margin-left:10px}
+.guide-logo-accent{height:56px;width:auto;display:block;margin:0 0 14px}
+/* summary / banner */
+.summary-band{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:20px;display:flex;flex-wrap:wrap;gap:20px 36px}
+.summary-band .stat .v{font-size:1.7rem;font-weight:900;color:var(--accent)}
+.summary-band .stat .k{font-size:.82rem;color:var(--ink-dark-sub)}
+.rule-banner{background:#2A2413;border:2px solid var(--amber);border-radius:var(--radius);padding:16px 20px;color:#FCEFC9}
+.rule-banner strong{color:var(--amber)}
+.diff-pick{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:16px 20px}
+.diff-pick .diff{color:var(--cyan);font-weight:900;font-size:1.25rem}
+/* conclusion card */
+.conclusion{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;padding:0}
+.conclusion>div{padding:20px}
+.conclusion .real-box{background:#FFF1E4}
+.conclusion .max-box{background:var(--card-sub)}
+.conclusion .big{font-size:2rem;font-weight:900;line-height:1.2}
+.conclusion .real-box .big{color:var(--accent-dark)}
+.conclusion dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0;font-size:.95rem}
+.conclusion dt{font-weight:700;color:var(--ink-card-sub)}
+.conclusion dd{margin:0;font-weight:700}
+@media(max-width:640px){.conclusion{grid-template-columns:1fr}}
+/* tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+table{border-collapse:collapse;width:100%;background:var(--card);color:var(--ink-card);font-size:.94rem;min-width:560px}
+.table-wrap table{border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line-card);text-align:left;vertical-align:top}
+th{background:var(--card-sub);font-size:.85rem;white-space:nowrap}
+td.pt,th.pt{text-align:right;font-weight:700;white-space:nowrap}
+tr.best td{background:#FFF1E4;font-weight:700}
+tr.paid td{background:#FFF6DE}
+tr.dim td{color:var(--ink-card-sub)}
+.table-note{font-size:.85rem;color:var(--ink-dark-sub);margin-top:8px}
+.on-dark-table{min-width:0}
+/* CTA */
+.cta-box{background:var(--band);border:2px solid var(--accent);border-radius:var(--radius);padding:22px;text-align:center}
+.cta-box .pr-line{font-size:.82rem;color:var(--ink-dark-sub)}
+.pr-tag{display:inline-block;background:var(--amber);color:#241a00;font-weight:900;font-size:.75rem;padding:2px 8px;border-radius:4px;vertical-align:middle}
+.pr-note{font-size:.85rem;color:var(--ink-dark-sub)}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab-btn{background:var(--band);color:var(--ink-dark);border:2px solid var(--line-dark);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px}
+.tab-btn[aria-selected="true"]{background:linear-gradient(180deg,#FF8A1E,#EE4B16);color:#FFFFFF;border-color:#EE4B16}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+/* misc blocks */
+.note-box{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:18px 20px}
+.warn-box{background:#2A2413;border:1px solid var(--amber);border-radius:var(--radius);padding:18px 20px;color:#FCEFC9}
+ul.tight li,ol.tight li{margin-bottom:6px}
+.faq-item{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.faq-item h3{margin-top:0}
+.log-list{list-style:none;padding:0;margin:0}
+.log-list li{padding:10px 0;border-bottom:1px solid var(--line-dark)}
+.log-list .date{color:var(--accent);font-weight:700;margin-right:12px}
+.game-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.game-head .meta{font-size:.92rem;color:var(--ink-dark-sub)}
+.chapter{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.chapter h2{border-left-color:var(--accent-dark);margin-top:0}
+footer{background:var(--band);border-top:3px solid var(--accent);padding:32px 0 40px;margin-top:0}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+footer nav a{color:var(--ink-dark);text-decoration:none;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center;font-size:.92rem}
+footer nav a:hover{color:var(--accent)}
+footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
+.crumb{font-size:.85rem;color:var(--ink-dark-sub);margin-bottom:14px}
+.crumb a{color:var(--ink-dark-sub)}
+@media(max-width:640px){
+  h1{font-size:1.42rem}
+  .site-head img{height:52px}
+  .main-nav{margin-left:0}
+  .conclusion .big{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.shots{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 12px}
+.shots img{height:400px;width:auto;max-width:none;border-radius:12px;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.shot-credit{font-size:.8rem;color:var(--ink-dark-sub);margin:0}
+@media(max-width:640px){.shots img{height:300px}}
+</style>
+<title>商人放浪記の案件条件・報酬｜ポイ活ゲーム案内所</title>
+<meta content="商人放浪記のポイ活案件。全11Stepの条件と報酬、ハピタス13,567pt、現実的に取れる額2,693ptを掲載。" name="description"/>
+<link href="https://mobilegame.nomaki.jp/games/shounin-hourouki/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="商人放浪記の案件条件・報酬｜ポイ活ゲーム案内所" property="og:title"/>
+<meta content="商人放浪記のポイ活案件。全11Stepの条件と報酬、ハピタス13,567pt、現実的に取れる額2,693ptを掲載。" property="og:description"/>
+<meta content="https://mobilegame.nomaki.jp/games/shounin-hourouki/" property="og:url"/>
+<meta content="ポイ活ゲーム案内所" property="og:site_name"/><style>
+.mnav-bar,.mnav-panel,.mnav-overlay,.mnav-top{display:none}
+@media(max-width:640px){
+.mnav-bar{display:flex;position:sticky;top:0;z-index:60;background:#172C4E;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:7px 2px 6px;background:none;border:none;border-right:1px solid rgba(255,255,255,.25);color:#fff;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mnav-btn:last-child{border-right:none}
+.mnav-btn svg{width:23px;height:23px;display:block}
+.mnav-btn span{font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.mnav-overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s ease}
+body.mnav-open .mnav-overlay{opacity:1;pointer-events:auto}
+.mnav-panel{display:block;position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(85vw,330px);background:#fff;z-index:90;overflow-y:auto;padding-bottom:26px;visibility:hidden;transform:translateX(-105%);transition:transform .3s ease,visibility .3s;box-shadow:4px 0 18px rgba(0,0,0,.25)}
+body.mnav-open .mnav-panel{transform:none;visibility:visible}
+.mnav-panel-head{position:sticky;top:0;background:#172C4E;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:16.5px;font-weight:700;z-index:1}
+.mnav-close{background:none;border:none;color:inherit;cursor:pointer;padding:4px}
+.mnav-close svg{width:22px;height:22px;display:block}
+.mnav-group{padding:16px 18px 4px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#8a8a8a}
+.mnav-list{list-style:none;margin:0;padding:4px 0}
+.mnav-list a{display:block;padding:13px 18px;font-size:16px;font-weight:600;color:#222;text-decoration:none;border-bottom:1px solid #f0f0f0}
+.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#172C4E;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.mnav-top.show{opacity:1;pointer-events:auto}
+.mnav-top svg{width:20px;height:20px}
+.mnav-top span{font-size:10px;font-weight:700;line-height:1}
+header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid{gap:20px}.card{padding:22px 20px}
+}
+</style></head>
+<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../../ranking/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>ランキング</span></a></nav>
+<header class="site-head">
+<div class="wrap">
+<a aria-label="ポイ活ゲーム案内所 トップへ" class="logo-link" href="../../">
+<img alt="ポイ活ゲーム案内所" data-asset="logo-main.png" src="../../assets/logo-main.png"/>
+</a>
+<p class="tagline">ゲーム案件の条件・報酬をまとめたデータベース</p>
+<nav aria-label="メインナビゲーション" class="main-nav">
+<a href="../../games/">ゲーム一覧</a>
+<a href="../../ranking/">ランキング</a>
+<a href="../../pointsites/">ポイントサイト比較</a>
+<a href="../../guide/">初心者ガイド</a>
+<a href="../../archive/">終了案件</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="compact-game-page active" data-desc="商人放浪記のポイ活案件。全11Stepの条件と報酬、ハピタス13,567pt、現実的に取れる額2,693ptを掲載。" data-page="game-shounin-hourouki" data-title="商人放浪記の案件条件・報酬｜ポイ活ゲーム案内所">
+<p class="crumb"><a href="../../">トップ</a> ＞ <a href="../../games/">全ゲーム一覧</a> ＞ 商人放浪記</p>
+<div class="game-head"><div>
+<h1>商人放浪記</h1>
+<p class="meta">ジャンル：商家経営シミュレーション／対応OS：<span aria-label="iOS" class="os-ico" role="img" title="iOS"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z" fill="#111"></path></svg></span>・<span aria-label="Android" class="os-ico" role="img" title="Android"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M7.2 3.6 8.8 6a8.6 8.6 0 0 1 6.4 0l1.6-2.4 1.3 1-1.7 2.6c1.1.9 1.8 2 1.8 3.3V19H5.8v-8.5c0-1.3.7-2.4 1.8-3.3L5.9 4.6z" fill="#2E9E5B"></path><circle cx="9.4" cy="12" fill="#fff" r="1.25"></circle><circle cx="14.6" cy="12" fill="#fff" r="1.25"></circle></svg></span><br/>
+<span class="badge badge-live">掲載中</span>　最終確認日：2026年12月21日確認</p>
+</div></div><style>
+.os-ico{display:inline-flex;vertical-align:-3px;margin-right:2px}
+.os-ico svg{width:16px;height:16px}
+table .os-ico svg{width:14px;height:14px}
+.toc-box{border:1px solid var(--line-dark,#ccc);border-radius:12px;padding:14px 16px;margin:18px 0}
+.toc-box .toc-title{font-weight:800;margin:0 0 10px}
+.toc-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.toc-list li{margin:0}
+.toc-list a{display:inline-block;padding:8px 12px;border:1px solid var(--line-dark,#ccc);border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem}
+.toc-legend{margin:10px 0 0;font-size:.88rem}
+ul.points{margin:0;padding-left:1.2em}
+ul.points li{margin-bottom:6px}
+details.more{margin:8px 0 4px}
+details.more summary{cursor:pointer;font-weight:800;padding:10px 0;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ "}
+details.more[open] summary::before{content:"－ "}
+
+/* 2026-12-21 スクリーンショット指摘：スマホ幅・アイコン・箇条書き */
+.compact-game-page .os-ico svg path[fill="#111"]{fill:#F5F7FA}
+.compact-game-page table .os-ico svg path[fill="#111"],
+.compact-game-page .card .os-ico svg path[fill="#111"]{fill:#111}
+.compact-game-page .crown-ico{display:inline-flex;vertical-align:-3px;margin-left:3px}
+.compact-game-page .crown-ico svg{width:17px;height:17px}
+.compact-game-page ul.check-points{list-style:none;margin:0;padding:0}
+.compact-game-page ul.check-points>li{position:relative;margin:0 0 10px;padding-left:1.85em;line-height:1.6}
+.compact-game-page ul.check-points>li::before{content:"✓";position:absolute;left:0;top:.18em;width:1.35em;height:1.35em;border-radius:50%;background:var(--accent);color:#fff;font-size:.78em;font-weight:900;line-height:1.35em;text-align:center;box-shadow:0 0 0 2px rgba(255,140,46,.25)}
+.compact-game-page .point-label{display:block;font-weight:800}
+.compact-game-page .point-value{display:block}
+.compact-game-page .compact-table-wrap{overflow-x:visible}
+.compact-game-page table.compact-table{table-layout:fixed;width:100%;min-width:0}
+.compact-game-page table.compact-table th{white-space:normal;line-height:1.35}
+.compact-game-page table th{text-align:center}
+.compact-game-page table.compact-table td{overflow-wrap:anywhere;line-height:1.45}
+.compact-game-page table.compact-table td.pt{white-space:normal;letter-spacing:-.02em}
+@media(max-width:640px){
+  .compact-game-page table.compact-table{font-size:.78rem}
+  .compact-game-page table.compact-table th,
+  .compact-game-page table.compact-table td{padding:7px 4px}
+  .compact-game-page table.compact-table .os-ico{margin-right:1px;vertical-align:-2px}
+  .compact-game-page table.compact-table .os-ico svg{width:11px;height:11px}
+  .compact-game-page table.step-table .badge{font-size:.64rem;line-height:1.25;padding:2px 4px;gap:3px;white-space:normal;text-align:center}
+  .compact-game-page table.step-table .badge::before{width:5px;height:5px}
+  .compact-game-page table.compare-table .badge{font-size:.68rem;padding:2px 5px;gap:3px}
+  .compact-game-page table.compare-table .badge::before{width:5px;height:5px}
+  .compact-game-page .crown-ico svg{width:15px;height:15px}
+}
+</style>
+<h2 id="conclusion">結論</h2>
+<div class="card conclusion">
+<div class="real-box"><div class="amount-label">現実的に取れる額（無課金Stepの合計）</div>
+<div class="big num">2,693pt</div><p class="small" style="margin:4px 0 0">プレイヤーレベル30到達まで（ハピタス、購入Stepを除く合計）</p></div>
+<div class="max-box"><div class="amount-label">表示最大額（全11Step合計）</div>
+<div class="big num">13,567pt</div><p class="small" style="margin:4px 0 0">ハピタス（<span aria-label="iOS" class="os-ico" role="img" title="iOS"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z" fill="#111"></path></svg></span>）。全11Step合計</p></div>
+<div style="grid-column:1/-1;padding-top:0"><ul class="points check-points"><li><strong class="point-label">達成期限：</strong><span class="point-value">インストール日から30日以内</span></li><li><strong class="point-label">一番高いサイト：</strong><span class="point-value"><a href="https://hapitas.jp/appinvite?i=21125601&amp;route=pcText" rel="sponsored noopener" target="_blank">ハピタス</a>（13,567pt、内訳確認済み）／モッピー<span aria-label="Android" class="os-ico" role="img" title="Android"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M7.2 3.6 8.8 6a8.6 8.6 0 0 1 6.4 0l1.6-2.4 1.3 1-1.7 2.6c1.1.9 1.8 2 1.8 3.3V19H5.8v-8.5c0-1.3.7-2.4 1.8-3.3L5.9 4.6z" fill="#2E9E5B"></path><circle cx="9.4" cy="12" fill="#fff" r="1.25"></circle><circle cx="14.6" cy="12" fill="#fff" r="1.25"></circle></svg></span> 16,139Pは内訳未確認</span></li><li><strong class="point-label">無課金可否：</strong><span class="point-value">購入Stepを飛ばしてもレベル到達分は獲得できます</span></li></ul></div>
+</div><nav aria-label="目次" class="toc-box"><p class="toc-title">目次</p><ul class="toc-list"><li><a href="#conclusion">結論</a></li><li><a href="#shots">ゲーム画面</a></li><li><a href="#about-game">どんなゲームか</a></li><li><a href="#pace">達成目安</a></li><li><a href="#steps">Step表</a></li><li><a href="#plan">配分計画</a></li><li><a href="#compare">ポイントサイト別比較</a></li><li><a href="#register">登録はこちらから</a></li><li><a href="#tips">攻略の要点</a></li><li><a href="#notes">注意点</a></li></ul><p class="toc-legend"><span aria-label="Android" class="os-ico" role="img" title="Android"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M7.2 3.6 8.8 6a8.6 8.6 0 0 1 6.4 0l1.6-2.4 1.3 1-1.7 2.6c1.1.9 1.8 2 1.8 3.3V19H5.8v-8.5c0-1.3.7-2.4 1.8-3.3L5.9 4.6z" fill="#2E9E5B"></path><circle cx="9.4" cy="12" fill="#fff" r="1.25"></circle><circle cx="14.6" cy="12" fill="#fff" r="1.25"></circle></svg></span>＝<span aria-label="Android" class="os-ico" role="img" title="Android"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M7.2 3.6 8.8 6a8.6 8.6 0 0 1 6.4 0l1.6-2.4 1.3 1-1.7 2.6c1.1.9 1.8 2 1.8 3.3V19H5.8v-8.5c0-1.3.7-2.4 1.8-3.3L5.9 4.6z" fill="#2E9E5B"></path><circle cx="9.4" cy="12" fill="#fff" r="1.25"></circle><circle cx="14.6" cy="12" fill="#fff" r="1.25"></circle></svg></span>　<span aria-label="iOS" class="os-ico" role="img" title="iOS"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z" fill="#111"></path></svg></span>＝<span aria-label="iOS" class="os-ico" role="img" title="iOS"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z" fill="#111"></path></svg></span>（金額の横のアイコン）　<span aria-label="最高額" class="crown-ico" role="img" title="最高額"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 18h18l-1.6-9.2-5 4.1L12 5l-2.4 7.9-5-4.1z" fill="#E8A812"></path><rect fill="#C8500A" height="2" rx="1" width="16" x="4" y="19"></rect></svg></span>＝最高額</p></nav><div class="rakuten-widget" style="max-width:100%;overflow:hidden;text-align:center;margin:20px auto"><p class="small muted" style="margin:0 0 6px"><span class="pr-tag">PR</span></p><script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="099f3d3f.ca99c7c1.099f3d40.1cee9402";rakuten_items="ranking";rakuten_genreId="0";rakuten_size="300x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="on";rakuten_ts="1797838203815";</script><script src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106" type="text/javascript"></script></div>
+<h2 id="shots">ゲーム画面</h2>
+<div class="shots"><p class="small muted">ゲーム画面は準備中です。</p></div>
+<p class="shot-credit">画像は公式ストア掲載分を出典明記のうえで掲載予定です。権利者から申告があった場合は、速やかに削除します。</p><h2 id="about-game">どんなゲームか</h2><ul class="points check-points">
+<li><strong class="point-label">ジャンル：</strong><span class="point-value">商家経営シミュレーション</span></li>
+<li><strong class="point-label">ポイ活の軸：</strong><span class="point-value">全11ステップ（プレイヤーレベル7〜37到達、特権・元宝購入ほか）</span></li>
+</ul><details class="more"><summary>続きを読む</summary>
+<ul class="points check-points">
+<li><strong class="point-label">掲載サイト：</strong><span class="point-value">ハピタス／ワラウ／モッピー／アメフリ</span></li>
+<li><strong class="point-label">無課金可否：</strong><span class="point-value">一部課金ステップあり（購入ステップは飛ばしても他のステップは獲得可）</span></li>
+<li><strong class="point-label">情報源：</strong><span class="point-value">ハピタス・ワラウ・モッピー・アメフリ公式案件ページ（2026-12-21確認）</span></li>
+</ul></details><h2 id="pace">達成目安</h2><p class="small muted-dark">台帳の記録による目安です。確認日は各項目に併記しています。</p><div class="table-wrap compact-table-wrap"><table class="compact-table pace-table">
+<colgroup><col style="width:38%"/><col style="width:62%"/></colgroup>
+<thead><tr><th>項目</th><th>目安</th></tr></thead>
+<tbody>
+<tr><td>達成期限</td><td>インストール日から30日以内</td></tr>
+<tr><td>目安日数</td><td>無課金レベル37を24〜27日の報告あり（他者報告）</td></tr>
+<tr><td>作業量</td><td>毎日ログイン中心</td></tr>
+</tbody></table></div>
+<h2 id="steps">Step表（全11Step）</h2>
+<p class="small muted-dark">2026年12月21日確認（ハピタス公式案件ページ）。表示最大額の大半は購入Step分です。</p>
+<div class="table-wrap compact-table-wrap"><table class="compact-table step-table"><colgroup><col style="width:8%"/><col style="width:27%"/><col style="width:20%"/><col style="width:24%"/><col style="width:21%"/></colgroup>
+<thead><tr><th>Step</th><th>条件</th><th>報酬</th><th>累計</th><th>区分</th></tr></thead>
+<tbody><tr><td>1</td><td>プレイヤーレベル7到達</td><td class="pt">42pt</td><td class="pt">42pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr><tr><td>2</td><td>プレイヤーレベル15到達</td><td class="pt">185pt</td><td class="pt">227pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr><tr><td>3</td><td>月々特権購入</td><td class="pt">287pt</td><td class="pt">514pt相当</td><td><span class="badge badge-paid">課金</span></td></tr><tr><td>4</td><td>プレイヤーレベル21到達</td><td class="pt">284pt</td><td class="pt">798pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr><tr><td>5</td><td>年間特権購入</td><td class="pt">1,200pt</td><td class="pt">1,998pt相当</td><td><span class="badge badge-paid">課金</span></td></tr><tr><td>6</td><td>プレイヤーレベル24到達</td><td class="pt">476pt</td><td class="pt">2,474pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr><tr><td>7</td><td>4,800円の元宝購入</td><td class="pt">2,786pt</td><td class="pt">5,260pt相当</td><td><span class="badge badge-paid">課金</span></td></tr><tr><td>8</td><td>プレイヤーレベル27到達</td><td class="pt">711pt</td><td class="pt">5,971pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr><tr><td>9</td><td>8,000円の元宝購入</td><td class="pt">4,610pt</td><td class="pt">10,581pt相当</td><td><span class="badge badge-paid">課金</span></td></tr><tr><td>10</td><td>プレイヤーレベル30到達</td><td class="pt">995pt</td><td class="pt">11,576pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr><tr><td>11</td><td>プレイヤーレベル37到達</td><td class="pt">1,991pt</td><td class="pt">13,567pt相当</td><td><span class="badge badge-real">現実的ライン内</span></td></tr></tbody></table></div>
+<div class="note-box"><p>現実的ラインの合計：2,693pt（レベル30到達まで）。レベル37まで届けば4,684ptです。</p></div>
+<h2 id="plan">配分計画（見積もり）</h2>
+<p class="small muted-dark">この節のペース配分は、Step構成と達成期限からの見積もりです。実際の達成日数はプレイの進み方により変わります。</p>
+<ul class="tight check-points"><li><strong class="point-label">壁になるStep：</strong><span class="point-value">レベル30以降は伸びが鈍くなります。無課金でレベル37を24〜27日で達成した報告もありますが、期限30日ぎりぎりの例も多いです。</span></li><li><strong class="point-label">節目の見方：</strong><span class="point-value">レベル30到達が撤退ラインの目安です（約2,700pt）。</span></li><li><strong class="point-label">出典：</strong><span class="point-value">ワラウ公式ページのクチコミ、攻略記事の達成報告（2026年12月21日確認）。</span></li></ul>
+<h2 id="compare">ポイントサイト別比較</h2>
+<p class="small muted-dark">この表にはアフィリエイトリンクが含まれます。<span class="pr-tag">PR</span></p>
+<div class="table-wrap compact-table-wrap"><table class="compact-table compare-table">
+<thead><tr><th>サイト</th><th>合計</th><th>現実的ライン</th><th>状態</th></tr></thead>
+<tbody><tr><td>ハピタス（<span aria-label="iOS" class="os-ico" role="img" title="iOS"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.9-1.6 0-3.1 1-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.5-3.7zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.6 2.8-1.4z" fill="#111"></path></svg></span>）</td><td class="pt">13,567pt</td><td class="pt">2,693pt</td><td>掲載中</td></tr><tr><td>ワラウ</td><td class="pt">15,350pt</td><td class="pt">2,900pt</td><td>掲載中</td></tr><tr><td>モッピー（<span aria-label="Android" class="os-ico" role="img" title="Android"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M7.2 3.6 8.8 6a8.6 8.6 0 0 1 6.4 0l1.6-2.4 1.3 1-1.7 2.6c1.1.9 1.8 2 1.8 3.3V19H5.8v-8.5c0-1.3.7-2.4 1.8-3.3L5.9 4.6z" fill="#2E9E5B"></path><circle cx="9.4" cy="12" fill="#fff" r="1.25"></circle><circle cx="14.6" cy="12" fill="#fff" r="1.25"></circle></svg></span>）</td><td class="pt">16,139P<span aria-label="最高額" class="crown-ico" role="img" title="最高額"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M3 18h18l-1.6-9.2-5 4.1L12 5l-2.4 7.9-5-4.1z" fill="#E8A812"></path><rect fill="#C8500A" height="2" rx="1" width="16" x="4" y="19"></rect></svg></span></td><td class="pt">未確認</td><td>掲載中（内訳未確認）</td></tr><tr><td>アメフリ（<span aria-label="Android" class="os-ico" role="img" title="Android"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M7.2 3.6 8.8 6a8.6 8.6 0 0 1 6.4 0l1.6-2.4 1.3 1-1.7 2.6c1.1.9 1.8 2 1.8 3.3V19H5.8v-8.5c0-1.3.7-2.4 1.8-3.3L5.9 4.6z" fill="#2E9E5B"></path><circle cx="9.4" cy="12" fill="#fff" r="1.25"></circle><circle cx="14.6" cy="12" fill="#fff" r="1.25"></circle></svg></span>）</td><td class="pt">14,828円相当</td><td class="pt">2,941円相当</td><td>掲載中</td></tr></tbody></table></div>
+<p class="table-note">確認日：2026年12月21日。内訳未確認のサイトは金額のみの表示です。</p>
+<h2 id="register">登録はこちらから</h2>
+<div class="cta-box">
+<p><span class="pr-tag">PR</span> ハピタスで案件を確認できます</p>
+<p style="margin-bottom:16px"><a class="btn btn-lime" href="https://hapitas.jp/appinvite?i=21125601&amp;route=pcText" rel="sponsored noopener" target="_blank">ハピタスを見る</a></p>
+<p class="pr-line">紹介特典あり（紹介URL経由の登録が対象です）。登録後、ハピタス内で「商人放浪記」を検索し、案件ページ経由でインストールしてください。</p>
+</div>
+<h2 id="tips">攻略の要点</h2>
+<ul class="tight check-points"><li><strong class="point-label">購入Stepの還元は購入額を下回ります：</strong><span class="point-value">表示最大額の大半は購入分です。無課金のレベル到達分で考えるのがおすすめです。</span></li><li>旧サーバーと高レベル商会が成否を分けるという報告が複数あります。</li></ul>
+<h2 id="notes">注意点</h2>
+<div class="warn-box"><p>広告クリックから1時間以内に初回起動が必要です。同一アプリの参加は1人1回までです。</p><p>金額・条件はインストール時のものが適用され、変更・終了する場合があります。申込先ページで最新条件を確認してください。</p></div>
+<div class="rakuten-widget" style="max-width:100%;overflow:hidden;text-align:center;margin:20px auto"><p class="small muted" style="margin:0 0 6px"><span class="pr-tag">PR</span></p><script type="text/javascript">rakuten_design="slide";rakuten_affiliateId="099f3d3f.ca99c7c1.099f3d40.1cee9402";rakuten_items="ctsmatch";rakuten_genreId="0";rakuten_size="300x160";rakuten_target="_blank";rakuten_theme="gray";rakuten_border="off";rakuten_auto_mode="on";rakuten_genre_title="off";rakuten_recommend="off";rakuten_ts="1797838339394";</script><script src="https://xml.affiliate.rakuten.co.jp/widget/js/rakuten_widget.js?20230106" type="text/javascript"></script></div><h2 id="related">関連リンク</h2>
+<ul class="tight check-points">
+<li><a href="../../games/">全ゲーム一覧へ</a>／<a href="../../ranking/">報酬ランキングへ</a>／<a href="../../guide/">初心者ガイドへ</a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<nav aria-label="フッターナビゲーション">
+<a href="../../">トップ</a>
+<a href="../../games/">全ゲーム一覧</a>
+<a href="../../ranking/">ランキング</a>
+<a href="../../pointsites/">ポイントサイト比較</a>
+<a href="../../guide/">初心者ガイド</a>
+<a href="../../archive/">終了案件アーカイブ</a>
+<a href="../../about/">このサイトについて</a>
+<a href="../../privacy/">プライバシーポリシー</a>
+<a href="https://forms.gle/PuzXyEzBBL8NrAmr8" rel="noopener" target="_blank">お問い合わせ</a>
+</nav>
+<p class="foot-note">姉妹サイト：<a href="https://renkin.nomaki.jp/" rel="noopener" target="_blank">ポイ活の錬金術師</a>（ポイントサイトの解説とポイ活全般）</p>
+<p class="foot-note">掲載している金額・条件は2026年12月5日確認時点のものです。最新の内容は各ポイントサイトの案件ページでご確認ください。当サイトにはアフィリエイトリンクが含まれます（PR）。</p>
+<p class="foot-note">© ポイ活ゲーム案内所</p>
+</div>
+</footer>
+<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mnav-list"><li><a href="../../">トップ</a></li><li><a href="../../games/">ゲーム一覧</a></li><li><a href="../../ranking/">ランキング</a></li><li><a href="../../pointsites/">ポイントサイト比較</a></li><li><a href="../../guide/">初心者ガイド</a></li><li><a href="../../archive/">終了案件</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../../about/">このサイトについて</a></li><li><a href="../../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
+(function(){
+var b=document.body;
+function close(){b.classList.remove('mnav-open');}
+document.querySelectorAll('[data-mnav-open]').forEach(function(el){el.addEventListener('click',function(){b.classList.add('mnav-open');});});
+document.querySelectorAll('[data-mnav-close]').forEach(function(el){el.addEventListener('click',close);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var topBtn=document.querySelector('.mnav-top');
+if(topBtn){window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>420);},{passive:true});
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+})();
+</script></body>
+</html>
