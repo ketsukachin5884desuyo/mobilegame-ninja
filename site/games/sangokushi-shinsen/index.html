@@ -1,6 +1,50 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) ポイ活ゲーム案内所 測定ID G-S17K6XRGP6 (2026-12-21設置) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S17K6XRGP6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S17K6XRGP6');
+</script>
+<script>
+// 楽天ウィジェットの枠クリック計測（ウィジェットコード自体は改変しない）
+// イベント: rakuten_widget_click / パラメータ: page, widget_type (ranking|ctsmatch)
+(function(){
+  function widgetType(el){
+    var m = el.innerHTML.match(/rakuten_items\s*=\s*"(ranking|ctsmatch)"/);
+    return m ? m[1] : 'unknown';
+  }
+  function send(el){
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'rakuten_widget_click', {
+      page: location.pathname,
+      widget_type: widgetType(el),
+      transport_type: 'beacon'
+    });
+  }
+  function init(){
+    document.querySelectorAll('.rakuten-widget').forEach(function(el){
+      var hovering = false;
+      el.addEventListener('click', function(){ send(el); });
+      // ウィジェット内iframeへのクリックは親に伝わらないため、
+      // ホバー中にウィンドウがフォーカスを失ったらクリックとみなす
+      el.addEventListener('mouseenter', function(){ hovering = true; });
+      el.addEventListener('mouseleave', function(){ hovering = false; });
+      el.addEventListener('touchstart', function(){ hovering = true; }, {passive:true});
+      window.addEventListener('blur', function(){
+        if (hovering) { send(el); hovering = false; }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
+</script>
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
@@ -328,7 +372,6 @@ header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid
 <p class="foot-note">© ポイ活ゲーム案内所</p>
 </div>
 </footer>
-
 <div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mnav-list"><li><a href="../../">トップ</a></li><li><a href="../../games/">ゲーム一覧</a></li><li><a href="../../ranking/">ランキング</a></li><li><a href="../../pointsites/">ポイントサイト比較</a></li><li><a href="../../guide/">初心者ガイド</a></li><li><a href="../../archive/">終了案件</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../../about/">このサイトについて</a></li><li><a href="../../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
 (function(){
 var b=document.body;
