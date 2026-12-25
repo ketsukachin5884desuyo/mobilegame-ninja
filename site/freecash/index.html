@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) ポイ活ゲーム案内所 測定ID G-S17K6XRGP6 (2026-12-21設置) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S17K6XRGP6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-S17K6XRGP6');
+</script>
+<script>
+// 楽天ウィジェットの枠クリック計測（ウィジェットコード自体は改変しない）
+// イベント: rakuten_widget_click / パラメータ: page, widget_type (ranking|ctsmatch)
+(function(){
+  function widgetType(el){
+    var m = el.innerHTML.match(/rakuten_items\s*=\s*"(ranking|ctsmatch)"/);
+    return m ? m[1] : 'unknown';
+  }
+  function send(el){
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'rakuten_widget_click', {
+      page: location.pathname,
+      widget_type: widgetType(el),
+      transport_type: 'beacon'
+    });
+  }
+  function init(){
+    document.querySelectorAll('.rakuten-widget').forEach(function(el){
+      var hovering = false;
+      el.addEventListener('click', function(){ send(el); });
+      // ウィジェット内iframeへのクリックは親に伝わらないため、
+      // ホバー中にウィンドウがフォーカスを失ったらクリックとみなす
+      el.addEventListener('mouseenter', function(){ hovering = true; });
+      el.addEventListener('mouseleave', function(){ hovering = false; });
+      el.addEventListener('touchstart', function(){ hovering = true; }, {passive:true});
+      window.addEventListener('blur', function(){
+        if (hovering) { send(el); hovering = false; }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else { init(); }
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<link href="data:," rel="icon"/>
+
+<meta content="ポイ活ゲーム案件の条件・報酬をポイントサイトごとに比較するデータベース。表示最大額と現実的に取れる額を分けて表示します。" name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=DotGothic16&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0E1B33; --band:#172C4E; --band2:#203A66;
+  --card:#FFFFFF; --card-sub:#EEF2F5;
+  --ink-dark:#E8EEF4; --ink-dark-sub:#A9B8C6;
+  --ink-card:#1C2733; --ink-card-sub:#54626F;
+  --accent:#FF8C2E; --accent-dark:#C8500A;
+  --cyan:#38BDF8; --amber:#F5B83D; --gray:#8A97A5;
+  --line-dark:#2E4A75; --line-card:#D7DEE5;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink-dark);font-family:"Noto Sans JP",sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--cyan)}
+img{max-width:100%}
+.num,.pt{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+/* header */
+.site-head{background:var(--band);border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:50}
+.site-head .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.site-head .logo-link{display:inline-flex;align-items:center;min-height:44px}
+.site-head img{height:64px;width:auto;display:block}
+.site-head .tagline{font-size:.8rem;color:var(--ink-dark-sub);margin:0}
+.main-nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.main-nav a{color:var(--ink-dark);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--band2);color:var(--accent)}
+/* sections / pages */
+main{padding:28px 0 56px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:1.7rem;line-height:1.35;margin:0 0 10px;font-weight:900}
+h2{font-size:1.3rem;line-height:1.4;margin:36px 0 14px;padding-left:12px;border-left:5px solid var(--accent);font-weight:900}
+h2:first-child{margin-top:0}
+h3{font-size:1.08rem;margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.small{font-size:.85rem}
+.muted-dark{color:var(--ink-dark-sub)}
+.lead{font-size:1.02rem;color:var(--ink-dark)}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1.5px solid;white-space:nowrap}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.badge-live{color:#F07D1A;border-color:#F07D1A}
+.badge-up{color:var(--cyan);border-color:var(--cyan)}
+.badge-soon{color:var(--amber);border-color:var(--amber)}
+.badge-end{color:var(--gray);border-color:var(--gray)}
+.badge-paid{color:#8a5b00;border-color:var(--amber);background:#FFF3D6}
+ .badge-real{color:#9A4A06;border-color:var(--accent);background:#FFF1E4}
+/* cards */
+.card{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.card .muted{color:var(--ink-card-sub)}
+.grid{display:grid;gap:16px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:820px){.grid-3,.grid-2{grid-template-columns:1fr}}
+.game-card{display:flex;flex-direction:column;height:100%}
+.game-card h3{margin:10px 0 4px;font-size:1.12rem}
+.game-card .genre{font-size:.82rem;color:var(--ink-card-sub)}
+.game-card .amounts{margin:12px 0}
+.game-card .btn{margin-top:auto}
+.amount-real{font-size:1.5rem;font-weight:900;color:var(--accent-dark)}
+.amount-real .unit{font-size:.9rem}
+.amount-label{font-size:.8rem;font-weight:700;color:var(--ink-card-sub)}
+.amount-max{font-size:.95rem;color:var(--ink-card-sub)}
+/* pixel tile placeholder */
+.tile{width:64px;height:64px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:#fff;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25), inset 0 -8px 0 rgba(0,0,0,.22);image-rendering:pixelated;background-image:radial-gradient(rgba(255,255,255,.18) 1.5px, transparent 1.6px);background-size:8px 8px}
+.tile-lg{width:84px;height:84px;font-size:2.2rem}
+.game-icon{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;display:block;background:var(--card-sub)}
+.game-icon-lg{width:84px;height:84px}
+.t-viking{background-color:#3B5B8C}.t-puzzle{background-color:#7A4FA3}.t-king{background-color:#8C5A2B}
+.t-conquest{background-color:#2E7D6B}.t-blade{background-color:#A33B3B}.t-gourmet{background-color:#C46A1E}
+.t-tiktok{background-color:#222831}.t-mikke{background-color:#B03A6E}.t-ragna{background-color:#4A6FA5}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;font-weight:900;text-decoration:none;font-size:1rem;border:0;cursor:pointer;font-family:inherit}
+.btn-lime{background:linear-gradient(180deg,#FF8A1E,#EE4B16);color:#FFFFFF}
+.btn-lime:hover{background:linear-gradient(180deg,#FF9A38,#F55A24)}
+.btn-ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-dark{background:var(--band2);color:var(--ink-dark);border:2px solid var(--line-dark)}
+.btn-sm{min-height:40px;padding:7px 14px;font-size:.88rem;border-radius:8px}
+.btn-block{width:100%}
+.logo-accent{height:30px;width:auto;vertical-align:middle;margin-left:10px}
+.guide-logo-accent{height:56px;width:auto;display:block;margin:0 0 14px}
+/* summary / banner */
+.summary-band{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:20px;display:flex;flex-wrap:wrap;gap:20px 36px}
+.summary-band .stat .v{font-size:1.7rem;font-weight:900;color:var(--accent)}
+.summary-band .stat .k{font-size:.82rem;color:var(--ink-dark-sub)}
+.rule-banner{background:#2A2413;border:2px solid var(--amber);border-radius:var(--radius);padding:16px 20px;color:#FCEFC9}
+.rule-banner strong{color:var(--amber)}
+.diff-pick{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:16px 20px}
+.diff-pick .diff{color:var(--cyan);font-weight:900;font-size:1.25rem}
+/* conclusion card */
+.conclusion{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;padding:0}
+.conclusion>div{padding:20px}
+.conclusion .real-box{background:#FFF1E4}
+.conclusion .max-box{background:var(--card-sub)}
+.conclusion .big{font-size:2rem;font-weight:900;line-height:1.2}
+.conclusion .real-box .big{color:var(--accent-dark)}
+.conclusion dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 0;font-size:.95rem}
+.conclusion dt{font-weight:700;color:var(--ink-card-sub)}
+.conclusion dd{margin:0;font-weight:700}
+@media(max-width:640px){.conclusion{grid-template-columns:1fr}}
+/* tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+table{border-collapse:collapse;width:100%;background:var(--card);color:var(--ink-card);font-size:.94rem;min-width:560px}
+.table-wrap table{border-radius:10px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line-card);text-align:left;vertical-align:top}
+th{background:var(--card-sub);font-size:.85rem;white-space:nowrap}
+td.pt,th.pt{text-align:right;font-weight:700;white-space:nowrap}
+tr.best td{background:#FFF1E4;font-weight:700}
+tr.paid td{background:#FFF6DE}
+tr.dim td{color:var(--ink-card-sub)}
+.table-note{font-size:.85rem;color:var(--ink-dark-sub);margin-top:8px}
+.on-dark-table{min-width:0}
+/* CTA */
+.cta-box{background:var(--band);border:2px solid var(--accent);border-radius:var(--radius);padding:22px;text-align:center}
+.cta-box .pr-line{font-size:.82rem;color:var(--ink-dark-sub)}
+.pr-tag{display:inline-block;background:var(--amber);color:#241a00;font-weight:900;font-size:.75rem;padding:2px 8px;border-radius:4px;vertical-align:middle}
+.pr-note{font-size:.85rem;color:var(--ink-dark-sub)}
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab-btn{background:var(--band);color:var(--ink-dark);border:2px solid var(--line-dark);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem;min-height:44px}
+.tab-btn[aria-selected="true"]{background:linear-gradient(180deg,#FF8A1E,#EE4B16);color:#FFFFFF;border-color:#EE4B16}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+/* misc blocks */
+.note-box{background:var(--band);border:1px solid var(--line-dark);border-radius:var(--radius);padding:18px 20px}
+.warn-box{background:#2A2413;border:1px solid var(--amber);border-radius:var(--radius);padding:18px 20px;color:#FCEFC9}
+ul.tight li,ol.tight li{margin-bottom:6px}
+.faq-item{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.faq-item h3{margin-top:0}
+.log-list{list-style:none;padding:0;margin:0}
+.log-list li{padding:10px 0;border-bottom:1px solid var(--line-dark)}
+.log-list .date{color:var(--accent);font-weight:700;margin-right:12px}
+.game-head{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.game-head .meta{font-size:.92rem;color:var(--ink-dark-sub)}
+.chapter{background:var(--card);color:var(--ink-card);border-radius:var(--radius);padding:22px;margin-bottom:16px}
+.chapter h2{border-left-color:var(--accent-dark);margin-top:0}
+footer{background:var(--band);border-top:3px solid var(--accent);padding:32px 0 40px;margin-top:0}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px}
+footer nav a{color:var(--ink-dark);text-decoration:none;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center;font-size:.92rem}
+footer nav a:hover{color:var(--accent)}
+footer .foot-note{font-size:.82rem;color:var(--ink-dark-sub)}
+.crumb{font-size:.85rem;color:var(--ink-dark-sub);margin-bottom:14px}
+.crumb a{color:var(--ink-dark-sub)}
+@media(max-width:640px){
+  h1{font-size:1.42rem}
+  .site-head img{height:52px}
+  .main-nav{margin-left:0}
+  .conclusion .big{font-size:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.shots{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 12px}
+.shots img{height:400px;width:auto;max-width:none;border-radius:12px;flex:0 0 auto;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.shot-credit{font-size:.8rem;color:var(--ink-dark-sub);margin:0}
+@media(max-width:640px){.shots img{height:300px}}
+</style>
+<title>FREECASHは怪しい？ほんとのところ｜ポイ活ゲーム案内所</title>
+<meta content="FREECASHは怪しいのか、仕組みと条件、管理人の実践（1万円近く換金）をもとに確かめました。ポイ活ゲーム案件の条件・レベル到達・攻略の要点とあわせて読める検証ページです。" name="description"/>
+<link href="https://mobilegame.nomaki.jp/freecash/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="FREECASHは怪しい？ほんとのところ｜ポイ活ゲーム案内所" property="og:title"/>
+<meta content="FREECASHは怪しいのか、仕組みと条件、管理人の実践（1万円近く換金）をもとに確かめました。ポイ活ゲーム案件の条件・レベル到達・攻略の要点とあわせて読める検証ページです。" property="og:description"/>
+<meta content="https://mobilegame.nomaki.jp/freecash/" property="og:url"/>
+<meta content="ポイ活ゲーム案内所" property="og:site_name"/><style>
+.mnav-bar,.mnav-panel,.mnav-overlay,.mnav-top{display:none}
+@media(max-width:640px){
+.mnav-bar{display:flex;position:sticky;top:0;z-index:60;background:#172C4E;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:7px 2px 6px;background:none;border:none;border-right:1px solid rgba(255,255,255,.25);color:#fff;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mnav-btn:last-child{border-right:none}
+.mnav-btn svg{width:23px;height:23px;display:block}
+.mnav-btn span{font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.mnav-overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s ease}
+body.mnav-open .mnav-overlay{opacity:1;pointer-events:auto}
+.mnav-panel{display:block;position:fixed;top:0;left:0;height:100vh;height:100dvh;width:min(85vw,330px);background:#fff;z-index:90;overflow-y:auto;padding-bottom:26px;visibility:hidden;transform:translateX(-105%);transition:transform .3s ease,visibility .3s;box-shadow:4px 0 18px rgba(0,0,0,.25)}
+body.mnav-open .mnav-panel{transform:none;visibility:visible}
+.mnav-panel-head{position:sticky;top:0;background:#172C4E;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:16.5px;font-weight:700;z-index:1}
+.mnav-close{background:none;border:none;color:inherit;cursor:pointer;padding:4px}
+.mnav-close svg{width:22px;height:22px;display:block}
+.mnav-group{padding:16px 18px 4px;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#8a8a8a}
+.mnav-list{list-style:none;margin:0;padding:4px 0}
+.mnav-list a{display:block;padding:13px 18px;font-size:16px;font-weight:600;color:#222;text-decoration:none;border-bottom:1px solid #f0f0f0}
+.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;position:fixed;right:14px;bottom:18px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#172C4E;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.mnav-top.show{opacity:1;pointer-events:auto}
+.mnav-top svg{width:20px;height:20px}
+.mnav-top span{font-size:10px;font-weight:700;line-height:1}
+header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid{gap:20px}.card{padding:22px 20px}
+}
+</style></head>
+<body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../ranking/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>ランキング</span></a></nav>
+<header class="site-head">
+<div class="wrap">
+<a aria-label="ポイ活ゲーム案内所 トップへ" class="logo-link" href="../">
+<img alt="ポイ活ゲーム案内所" data-asset="logo-main.png" src="../assets/logo-main.png"/>
+</a>
+<p class="tagline">ゲーム案件の条件・報酬をまとめたデータベース</p>
+<nav aria-label="メインナビゲーション" class="main-nav">
+<a href="../games/">ゲーム一覧</a>
+<a href="../ranking/">ランキング</a>
+<a href="../pointsites/">ポイントサイト比較</a>
+<a href="../freecash/">FREECASH検証</a>
+<a href="../guide/">初心者ガイド</a>
+<a href="../archive/">終了案件</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="active" data-desc="FREECASHは怪しいのか、仕組みと条件、管理人の実践（1万円近く換金）をもとに確かめました。ポイ活ゲーム案件の条件・レベル到達・攻略の要点とあわせて読める検証ページです。" data-page="freecash" data-title="FREECASHは怪しい？ほんとのところ｜ポイ活ゲーム案内所">
+<p class="crumb"><a href="../">トップ</a> ＞ FREECASH検証</p>
+<h1>FREECASHは怪しい？ほんとのところを確かめました</h1>
+<p class="lead">海外の報酬型サービス「FREECASH」について、仕組みと条件、そして管理人の実践をもとに確かめたページです。ポイ活ゲームの案件選びの参考にどうぞ。</p>
+<div class="card conclusion">
+<p><strong>結論：仕組みを理解して使う分には、成り立つサービスです。</strong>管理人はFREECASHで放置系ゲームの案件を回し、実際に1万円近くを換金できています（管理人個人の申告です）。一方で、初回出金は25ドルに届く必要があり、その際に本人確認があります。ドル建て・英語表示という点も、日本のポイントサイトとは勝手が違います。</p>
+</div>
+<div class="chapter">
+<h2>なぜ「怪しい」と感じやすいのか</h2>
+<p>FREECASHは、ゲームやアンケート、アプリの案件をこなして「コイン」を貯め、現金やギフト券などに交換する海外の報酬型サービスです。運営はAlmedia（ドイツ・ベルリン）です（2026年11月28日に公式ページなどで確認）。</p>
+<ul class="tight">
+<li>表示が英語で、報酬がコイン建て（1,000コイン＝1米ドル）</li>
+<li>初回の出金は25ドルに届く必要があり、本人確認（身分証と自撮り写真）がある</li>
+<li>2回目以降は交換先ごとの最小額で出金できる（例：PayPalは5ドルから）。PayPalや銀行振込には5%の手数料がかかるものがあり、ギフトカードは手数料なし</li>
+<li>交換先はPayPal、Amazonギフト券などのギフト券、暗号資産、銀行振込など。利用は16歳以上</li>
+</ul>
+<p>日本のポイントサイトに慣れていると、英語表示とドル建て、初回25ドルの壁が「怪しい」と感じる一番の理由だと思います。条件そのものは公式ヘルプセンターに書かれています。</p>
+</div>
+<div class="chapter">
+<h2>お金の流れ：報酬はどこから出るのか</h2>
+<p>ゲーム会社は、新しいプレイヤーを集めるために広告費を使っています。その一部が「成果報酬型」という形で、ポイントサイトやFREECASHのようなサービスに流れています。成果報酬型は、「インストールされた」「◯日以内にレベル◯◯に到達した」という成果が確認できた分だけ広告費を払う方式です。</p>
+<p>プレイヤーが受け取るコインやポイントは、この広告費の一部です。FREECASH自身も公式ページで「ブランドは広告に大きな予算を使っている。私たちはその予算を人々自身に回す方法を用意した。あなたの報酬はそこから出ている」という趣旨の説明をしています（FREECASH公式サイト、2026年11月28日確認）。日本のポイントサイトと、仕組みの骨格は同じです。</p>
+</div>
+<div class="chapter">
+<h2>条件の読み方：レベル到達と期限が要点</h2>
+<p>このサイトで扱うポイ活ゲーム案件と同じで、FREECASHでも条件の読み方が大事です。攻略の要点は次の4つです。</p>
+<ul class="tight">
+<li><strong>条件を先に読む。</strong>「新規インストールのみ対象」「◯日以内にレベル到達」「同じゲームの再インストールは対象外」など、条件を外すと報酬は付きません</li>
+<li><strong>計測を途切れさせない。</strong>達成の判定はトラッキング（計測）で行われます。途中で別のリンクを踏んだり、設定で計測が妨げられたりすると、達成しても反映されない場合があります</li>
+<li><strong>期限を守る。</strong>期限型の案件は、1日過ぎれば報酬は0です。届きそうにない案件は早めに見切る判断も必要です</li>
+<li><strong>課金してまで追わない。</strong>課金額が報酬を上回れば本末転倒です。「無料で届く範囲」が原則です</li>
+</ul>
+<p>各タイトルの条件・期限・現実的に取れる額は、<a href="../games/">全ゲーム一覧</a>からタイトルごとのページで確認できます。例えば<a href="../games/township/">タウンシップ</a>や<a href="../games/royal-match/">ロイヤルマッチ</a>、<a href="../games/viking-rise/">ヴァイキングライズ</a>は、レベル到達の条件と報酬をStep表でまとめています。</p>
+</div>
+<div class="chapter">
+<h2>日本のポイントサイトとの違い</h2>
+<ul class="tight">
+<li>通貨：FREECASHはコイン建て（1,000コイン＝1米ドル）、日本のポイントサイトは円換算が基本</li>
+<li>初回出金：FREECASHは25ドル＋本人確認、日本のポイントサイトは数百円から交換できるものが多い</li>
+<li>表示：FREECASHは英語表示が中心、日本のポイントサイトは日本語で条件が読みやすい</li>
+</ul>
+<p>日本のポイントサイトごとの特徴は<a href="../pointsites/">ポイントサイト比較</a>に、案件の仕組みと鉄則は<a href="../guide/">初心者ガイド</a>にまとめています。報酬額の順で見たい方は<a href="../ranking/">ランキング</a>もどうぞ。</p>
+</div>
+<div class="chapter">
+<h2>始めるなら：ポイントサイト経由の二重取りも</h2>
+<p>FREECASHに興味を持った場合、直接登録する前にひとつ確認がおすすめです。モッピーやハピタス、ポイントインカムといった日本のポイントサイトで、「FREECASHのインストール」が案件として出ている時期があります。その場合は、ポイントサイト側のポイントも取れて、いわば二重取りの形になります。</p>
+<p>案件は時期によって出たり消えたりします。アプリ案件はスマホ版でないと確認できないことが多いので、スマホで各ポイントサイトの案件一覧を「FREECASH」で検索してみてください。</p>
+<!-- FREECASH-REFERRAL-LINK: 紹介リンクが用意できたら、このコメントの位置に紹介リンクのボタンを差し替える -->
+</div>
+<div class="chapter">
+<h2>分かったこと</h2>
+<ul class="tight">
+<li>FREECASHは海外運営の報酬型サービスで、報酬の原資はゲーム会社などの広告費。仕組みの骨格は日本のポイントサイトと同じです</li>
+<li>管理人は実際に1万円近く換金できています（管理人の申告）。仕組みを理解して使う分には成り立つサービスです</li>
+<li>初回出金25ドルと本人確認、ドル建て・英語表示は、日本のポイントサイトとの大きな違いです</li>
+<li>条件・レベル到達・期限の読み方は、ポイ活ゲーム案件全般と共通です</li>
+</ul>
+<p class="small">出典：FREECASH公式サイト https://freecash.com/ ／ FREECASH公式ヘルプセンター「What Are the Withdrawal Limits on Freecash?」 https://freecash.com/academy/en/support/withdrawal/issues/withdrawal-limits （いずれも2026年11月28日確認）。条件は変わることがあるので、始める前に公式ページで最新の情報を確認してください。</p>
+<p class="small">姉妹サイト「ポイ活の錬金術師」にも、<a href="https://renkin.nomaki.jp/freecash/">FREECASHは怪しい？の検証ページ</a>があります。ポイントサイト全体の仕組みは<a href="https://renkin.nomaki.jp/games/">なぜゲームを遊ぶだけでポイントが貯まるのか</a>もどうぞ。</p>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<nav aria-label="フッターナビゲーション">
+<a href="../">トップ</a>
+<a href="../games/">全ゲーム一覧</a>
+<a href="../ranking/">ランキング</a>
+<a href="../pointsites/">ポイントサイト比較</a>
+<a href="../freecash/">FREECASH検証</a>
+<a href="../guide/">初心者ガイド</a>
+<a href="../archive/">終了案件アーカイブ</a>
+<a href="../about/">このサイトについて</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="https://forms.gle/PuzXyEzBBL8NrAmr8" rel="noopener" target="_blank">お問い合わせ</a>
+</nav>
+<p class="foot-note">姉妹サイト：<a href="https://renkin.nomaki.jp/" rel="noopener" target="_blank">ポイ活の錬金術師</a>（ポイントサイトの解説とポイ活全般）</p>
+<p class="foot-note">掲載している金額・条件の確認日は各ページに併記しています（台帳の最終確認日：2026年12月25日）。最新の内容は各ポイントサイトの案件ページでご確認ください。当サイトにはアフィリエイトリンクが含まれます（PR）。</p>
+<p class="foot-note">© ポイ活ゲーム案内所</p>
+</div>
+</footer>
+<div class="mnav-overlay" data-mnav-close></div><aside class="mnav-panel" aria-label="ページ一覧"><div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" data-mnav-close aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ul class="mnav-list"><li><a href="../">トップ</a></li><li><a href="../games/">ゲーム一覧</a></li><li><a href="../ranking/">ランキング</a></li><li><a href="../pointsites/">ポイントサイト比較</a></li><li><a href="../freecash/">FREECASH検証</a></li><li><a href="../guide/">初心者ガイド</a></li><li><a href="../archive/">終了案件</a></li></ul><div class="mnav-group">その他</div><ul class="mnav-list"><li><a href="../about/">このサイトについて</a></li><li><a href="../privacy/">プライバシーポリシー</a></li></ul></aside><button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button><script>
+(function(){
+var b=document.body;
+function close(){b.classList.remove('mnav-open');}
+document.querySelectorAll('[data-mnav-open]').forEach(function(el){el.addEventListener('click',function(){b.classList.add('mnav-open');});});
+document.querySelectorAll('[data-mnav-close]').forEach(function(el){el.addEventListener('click',close);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var topBtn=document.querySelector('.mnav-top');
+if(topBtn){window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>420);},{passive:true});
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+})();
+</script></body>
+</html>
