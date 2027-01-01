@@ -242,7 +242,17 @@ body.mnav-open .mnav-panel{transform:none;visibility:visible}
 .mnav-top span{font-size:10px;font-weight:700;line-height:1}
 header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid{gap:20px}.card{padding:22px 20px}
 }
-</style></head>
+</style><style>
+.gf-box{margin:18px 0 22px}
+.gf-label{display:block;font-weight:800;margin:0 0 8px}
+.gf-search{width:100%;box-sizing:border-box;min-height:52px;padding:12px 14px;font-size:16px;border:2px solid #172C4E;border-radius:12px;background:#fff;color:inherit}
+.gf-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gf-chip{min-height:48px;padding:10px 20px;font-size:1rem;font-weight:800;border:2px solid #172C4E;border-radius:999px;background:#fff;color:#172C4E;cursor:pointer}
+.gf-chip.gf-on{background:#172C4E;color:#fff}
+.gf-count{margin:12px 0 0;font-weight:700}
+.gf-empty{margin:8px 0 0}
+</style>
+</head>
 <body><nav class="mnav-bar" aria-label="スマホ用メニュー"><button class="mnav-btn" type="button" data-mnav-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button><a class="mnav-btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg><span>ホーム</span></a><a class="mnav-btn" href="../ranking/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg><span>ランキング</span></a></nav>
 <header class="site-head">
 <div class="wrap">
@@ -266,6 +276,13 @@ header.site-head{position:static}.main-nav,.tagline{display:none!important}.grid
 <h1>全ゲーム一覧</h1><h2>紹介中のゲーム案件</h2>
 <p class="lead">掲載31タイトル（掲載中27タイトル・掲載終了4タイトル）です。各カードの金額は「現実的に取れる額」（無課金で届く範囲の合計）で、確認日は各カードに表示しています。表示最大額やステップ内訳は各ゲームページでご確認ください。</p>
 <p class="small muted-dark">このページにはアフィリエイトリンク（紹介URL）が含まれます。<span class="pr-tag">PR</span></p>
+<div class="gf-box">
+<label class="gf-label" for="gf-search">タイトル名で探せます</label>
+<input class="gf-search" id="gf-search" type="search" inputmode="search" autocomplete="off" placeholder="ゲーム名を入れてください（例：キング）">
+<div class="gf-chips" role="group" aria-label="ジャンルで絞り込む"><button class="gf-chip gf-on" type="button" data-genre="" aria-pressed="true">すべて</button><button class="gf-chip" type="button" data-genre="SLG" aria-pressed="false">SLG</button><button class="gf-chip" type="button" data-genre="パズル" aria-pressed="false">パズル</button><button class="gf-chip" type="button" data-genre="RPG" aria-pressed="false">RPG</button><button class="gf-chip" type="button" data-genre="育成" aria-pressed="false">育成</button><button class="gf-chip" type="button" data-genre="シミュレーション" aria-pressed="false">シミュレーション</button><button class="gf-chip" type="button" data-genre="ライブ配信" aria-pressed="false">ライブ配信</button></div>
+<p class="gf-count" id="gf-count" aria-live="polite">31タイトルを表示しています</p>
+<p class="gf-empty" id="gf-empty" hidden>別の言葉やジャンルでも探してみてください。</p>
+</div>
 <div class="grid grid-3" id="games-list-cards">
 <article class="card game-card"><div style="display:flex;gap:14px;align-items:center"><img alt="ヴァイキングライズ" class="game-icon" data-asset="icon-viking-rise.png" height="64" src="../assets/icon-viking-rise.png" width="64"/><div><span class="badge badge-live">掲載中</span><h3><a href="../games/viking-rise/" style="color:inherit;text-decoration:none">ヴァイキングライズ</a></h3><p class="genre">戦略SLG／Android・iOS</p></div></div><div class="amounts"><div class="amount-label">現実的に取れる額（<a href="https://hapitas.jp/appinvite?i=21125601&amp;route=pcText" rel="sponsored noopener" target="_blank">ハピタス</a>）</div><div class="amount-real num">9,905<span class="unit">pt</span></div><p class="amount-max">Androidの場合。iOSは12,031pt／表示最大額143,985pt</p><p class="amount-max">確認日：2026年12月5日</p></div><p class="amount-max">最終ステップ：30日連続プレイ</p>
 <a class="btn btn-lime" href="../games/viking-rise/">条件とステップを見る</a></article>
@@ -422,5 +439,49 @@ var topBtn=document.querySelector('.mnav-top');
 if(topBtn){window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>420);},{passive:true});
 topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
 })();
-</script></body>
+</script><script>
+(function(){
+var input=document.getElementById('gf-search');
+var count=document.getElementById('gf-count');
+var empty=document.getElementById('gf-empty');
+var grid=document.getElementById('games-list-cards');
+if(!input||!grid)return;
+var cards=Array.prototype.slice.call(grid.querySelectorAll('.game-card'));
+var chips=Array.prototype.slice.call(document.querySelectorAll('.gf-chip'));
+var genre='';
+function norm(s){return (s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');}
+cards.forEach(function(card){
+var h=card.querySelector('h3');
+var g=card.querySelector('.genre');
+card.dataset.gfTitle=norm(h?h.textContent:'');
+card.dataset.gfGenre=g?g.textContent:'';
+});
+function apply(){
+var q=norm(input.value);
+var shown=0;
+cards.forEach(function(card){
+var ok=(!q||card.dataset.gfTitle.indexOf(q)!==-1)
+&&(!genre||card.dataset.gfGenre.indexOf(genre)!==-1);
+card.style.display=ok?'':'none';
+if(ok)shown++;
+});
+count.textContent=shown+'タイトルを表示しています';
+empty.hidden=shown>0;
+}
+input.addEventListener('input',apply);
+chips.forEach(function(chip){
+chip.addEventListener('click',function(){
+genre=chip.dataset.genre||'';
+chips.forEach(function(c){
+var on=c===chip;
+c.classList.toggle('gf-on',on);
+c.setAttribute('aria-pressed',on?'true':'false');
+});
+apply();
+});
+});
+apply();
+})();
+</script>
+</body>
 </html>
